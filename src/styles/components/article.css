@@ -267,6 +267,7 @@ article figcaption {
     color: var(--text);
     margin: var(--space-md) 0;
     font-size: var(--font-lg);
+    font-style: italic;
 }
 
 html[dir="rtl"] .prose blockquote,
