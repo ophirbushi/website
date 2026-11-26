@@ -1,0 +1,115 @@
+/* === Tables in posts (generated from Markdown) === */
+.prose table {
+    width: 100%;
+    margin: var(--space-md) 0;
+    border-collapse: collapse;
+    font-size: var(--font-lg);
+    line-height: 1.7;
+    border-bottom: 1px solid var(--border);
+}
+
+.prose th,
+.prose td {
+    padding: 0.55rem 0.9rem;
+    text-align: start;
+    vertical-align: top;
+}
+
+/* Header: quiet label row, thin gold rule */
+.prose thead th {
+    color: var(--accent);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid var(--gold-2);
+    padding-bottom: 0.45rem;
+}
+
+/* Rows: thin dividers only */
+.prose tbody td {
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+}
+
+.prose tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.prose tbody tr {
+    transition: background 0.2s ease;
+}
+
+.prose tbody tr:hover {
+    background: color-mix(in srgb, var(--accent-soft) 60%, transparent);
+}
+
+/* First column labels the row - muted so the content leads */
+.prose tbody td:first-child {
+    color: var(--text-muted);
+    font-size: var(--font-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    padding-top: 0.75rem;
+}
+
+/* Small screens: row label on its own line, columns side by side below it */
+@media (max-width: 768px) {
+    .prose table,
+    .prose thead,
+    .prose tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .prose table {
+        font-size: var(--font-md);
+    }
+
+    .prose tr {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .prose th,
+    .prose td {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0.35rem 0.5rem;
+        border-bottom: none;
+    }
+
+    /* First cell spans the full width as the row's label */
+    .prose th:first-child,
+    .prose td:first-child {
+        flex-basis: 100%;
+    }
+
+    /* The empty corner cell in the header row takes no space */
+    .prose thead th:first-child:empty {
+        display: none;
+    }
+
+    .prose thead tr {
+        border-bottom: 1px solid var(--gold-2);
+    }
+
+    .prose thead th,
+    .prose tbody td {
+        border-bottom: none;
+    }
+
+    .prose tbody tr {
+        padding: 0.4rem 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .prose tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .prose tbody td:first-child {
+        white-space: normal;
+        padding-top: 0.35rem;
+        padding-bottom: 0;
+    }
+}
