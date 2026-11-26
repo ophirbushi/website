@@ -163,7 +163,7 @@ article figcaption {
 }
 
 .prose p {
-    margin-bottom: var(--space-md);
+    margin-bottom: 1.5rem;
     font-size: var(--font-lg);
 }
 
