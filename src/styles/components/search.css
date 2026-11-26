@@ -55,9 +55,12 @@
 .search-results {
     position: absolute;
     top: calc(100% + 0.5rem);
+    /* Wider than the input: anchored to its left edge and extends to the right */
     left: 0;
-    right: 0;
+    right: auto;
+    width: min(420px, calc(100vw - 2rem));
     max-height: 400px;
+    overflow-x: hidden;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -165,6 +168,9 @@ mark {
     }
 
     .search-results {
+        left: 1rem;
+        right: 1rem;
+        width: auto;
         max-height: 60vh;
     }
 }
