@@ -315,6 +315,9 @@ function processPage(pagePath, layoutPath, partialsDir, posts = [], postData = n
     
     // Convert Markdown to HTML
     let htmlContent = marked(content);
+
+    // Let {{partial:name}} on its own line in Markdown render as a block (not wrapped in <p>)
+    htmlContent = htmlContent.replace(/<p>\s*(\{\{partial:[a-zA-Z0-9-_]+\}\})\s*<\/p>/g, '$1');
     
 // Add loading="lazy" AND wrap image-only blocks in figure/figcaption
     htmlContent = htmlContent.replace(/<img\s+([^>]*?)>/g, (match, attrs) => {

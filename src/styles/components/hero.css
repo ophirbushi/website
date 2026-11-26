@@ -154,6 +154,11 @@
     color: #2E7D6F;
 }
 
+.hero-link.the-chosen:hover {
+    border-color: #01a89f;
+    color: #017b75;
+}
+
 /* === Cinematic hero (homepage) — photo + overlay === */
 .hero-cinematic {
     min-height: min(80vh, 680px);

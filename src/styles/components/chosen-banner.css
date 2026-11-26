@@ -1,0 +1,157 @@
+/* === The Chosen banner — embeddable in posts via {{partial:chosen-banner}} === */
+
+a.chosen-banner {
+    --chosen: #01d1c7;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.25rem 1.5rem;
+    margin: var(--space-lg) 0;
+    padding: 1.6rem 1.8rem;
+    border-radius: 22px;
+    overflow: hidden;
+    isolation: isolate;
+    text-decoration: none;
+    color: #EAF7F6;
+    background:
+        radial-gradient(420px 220px at 100% 0%, rgba(1, 209, 199, 0.22), transparent 65%),
+        radial-gradient(380px 260px at 0% 100%, rgba(201, 146, 46, 0.16), transparent 60%),
+        linear-gradient(135deg, #0B1F21 0%, #0F3335 55%, #0A2A2B 100%);
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+a.chosen-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(1, 209, 199, 0.22);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+a.chosen-banner:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(1, 209, 199, 0.35), 0 18px 40px -18px rgba(1, 209, 199, 0.45);
+    text-decoration: none;
+}
+
+/* Soft light sweep on hover */
+.chosen-banner__glow {
+    position: absolute;
+    inset: -40% auto -40% -30%;
+    width: 40%;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent, rgba(1, 209, 199, 0.14), transparent);
+    transform: translateX(-120%) skewX(-12deg);
+    transition: transform 0.9s ease;
+}
+
+a.chosen-banner:hover .chosen-banner__glow {
+    transform: translateX(380%) skewX(-12deg);
+}
+
+.chosen-banner__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(1, 209, 199, 0.08);
+    border: 1px solid rgba(1, 209, 199, 0.28);
+}
+
+.chosen-banner__icon svg {
+    width: 32px;
+    height: 32px;
+    transition: transform 0.3s ease;
+}
+
+a.chosen-banner:hover .chosen-banner__icon svg {
+    transform: scale(1.1);
+}
+
+.chosen-banner__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.chosen-banner__eyebrow {
+    font-size: var(--font-xs);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--chosen);
+}
+
+.chosen-banner__title {
+    font-family: var(--font-display);
+    font-size: var(--font-2xl);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #FDFCF9;
+}
+
+.chosen-banner__text {
+    font-size: var(--font-base);
+    line-height: 1.6;
+    color: rgba(234, 247, 246, 0.72);
+}
+
+.chosen-banner__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.75rem 1.35rem;
+    border-radius: var(--radius-pill);
+    background: var(--chosen);
+    color: #062224;
+    font-weight: 700;
+    font-size: var(--font-md);
+    white-space: nowrap;
+    transition: background 0.25s ease, gap 0.25s ease;
+}
+
+a.chosen-banner:hover .chosen-banner__cta {
+    background: #3FE3DA;
+    gap: 0.7rem;
+}
+
+@media (max-width: 640px) {
+    a.chosen-banner {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.4rem 1.3rem;
+    }
+
+    .chosen-banner__icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+    }
+
+    .chosen-banner__icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .chosen-banner__title {
+        font-size: var(--font-xl);
+    }
+
+    .chosen-banner__cta {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a.chosen-banner,
+    .chosen-banner__glow,
+    .chosen-banner__icon svg,
+    .chosen-banner__cta {
+        transition: none;
+    }
+}
