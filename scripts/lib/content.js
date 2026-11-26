@@ -412,13 +412,20 @@ ${indentedContent}
 
   const layout = readFile(layoutPath);
   const title = [metadata.title || (postData && postData.title), 'ישוע בלוג'].filter(seg => seg).join(' | ');
-  const description = metadata.description || '';
+  // Page description for search engines and link previews:
+  // description / תיאור if given, otherwise the post excerpt (תקציר), otherwise the site-wide default
+  const SITE_DESCRIPTION = 'יומן מסע על החיפוש אחר אמת בעולם רועש. בלי תשובות מוכנות מראש, אלא עם רצון פשוט להבין איך הדרך של ישוע פוגשת אותנו בלב, בשכל ובחיים עצמם.';
+  const description = escapeAttr(
+    metadata.description || metadata['תיאור'] || (postData && postData.excerpt) || SITE_DESCRIPTION
+  );
   
   // Determine OG image: use post thumbnail if available, otherwise fallback
   const image = (postData && postData.thumbnail) || '/bg-extended.png';
   
   // Determine current URL
-  const url = postData ? postData.url : (pagePath.endsWith('index.html') ? '/' : '/' + path.basename(pagePath));
+  const fileUrl = postData ? postData.url : (pagePath.endsWith('index.html') ? '/' : '/' + path.basename(pagePath));
+  // Public address without the .html extension (the host serves pages at clean URLs)
+  const url = fileUrl.replace(/\.html$/, '');
 
   // Render the page
   return renderTemplate(processedContent, layout, partialsDir, posts, {
