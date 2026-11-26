@@ -164,8 +164,10 @@
 
         let isSticky = false;
         let ticking = false;
-        const showThreshold = 120;
-        const hideThreshold = 80;
+        const showThreshold = 200;
+        const hideThreshold = 160;
+        const fadeDuration = 250; // keep in sync with nav.fading in navigation.css
+        let fadeTimer = null;
 
         function updateNav() {
             const currentScrollY = window.scrollY;
@@ -178,20 +180,21 @@
                 placeholder.style.height = getNavTotalHeight() + 'px';
                 placeholder.style.display = 'block';
                 
+                // Cancel a fade-out that is still running
+                clearTimeout(fadeTimer);
+                nav.classList.remove('fading');
                 nav.classList.add('sticky');
             } else if (isSticky && currentScrollY < hideThreshold) {
                 isSticky = false;
                 
-                nav.classList.add('hiding');
-                nav.classList.remove('sticky');
-                
-                // Hide placeholder
-                placeholder.style.display = 'none';
-                
-                // Remove hiding class after animation completes
-                setTimeout(() => {
-                    nav.classList.remove('hiding');
-                }, 250);
+                // Fade the floating pill out while it is still fixed,
+                // then drop the nav back into the page
+                nav.classList.add('fading');
+                clearTimeout(fadeTimer);
+                fadeTimer = setTimeout(() => {
+                    nav.classList.remove('sticky', 'fading');
+                    placeholder.style.display = 'none';
+                }, fadeDuration);
             }
 
             ticking = false;

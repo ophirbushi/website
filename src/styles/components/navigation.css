@@ -32,7 +32,7 @@ nav {
 /* Sticky nav when scrolling */
 nav.sticky {
     position: fixed;
-    top: 0.6rem;
+    top: 0.75rem;
     left: 0;
     right: 0;
     z-index: 100;
@@ -50,8 +50,14 @@ nav.sticky .nav-inner {
     box-shadow: var(--shadow-md);
 }
 
-nav.hiding {
-    animation: slideUp 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+/* Returning to the top: the floating pill fades out (and lifts slightly)
+   before the nav drops back into place. Duration matches fadeDuration in main.js */
+nav.sticky.fading {
+    animation: none;
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
 }
 
 @keyframes slideDown {
@@ -261,7 +267,7 @@ nav.hiding {
 /* Responsive adjustments */
 @media (max-width: 768px) {
     nav {
-        padding: 0.6rem 0.75rem 0;
+        padding: 0.6rem 0.75rem;
     }
 
     .hamburger {
@@ -270,6 +276,10 @@ nav.hiding {
 
     .desktop-nav {
         display: none;
+    }
+
+    nav.sticky {
+        top: 0.6rem;
     }
 
     .mobile-menu {
