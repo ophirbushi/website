@@ -280,8 +280,10 @@ nav.sticky.fading {
         display: none;
     }
 
+    /* Same side padding as the resting nav on mobile, so logo and hamburger stay in place */
     nav.sticky {
         top: 0.6rem;
+        padding: 0 0.75rem;
     }
 
     .mobile-menu {
