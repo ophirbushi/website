@@ -164,15 +164,26 @@
 
         let isSticky = false;
         let ticking = false;
-        const showThreshold = 200;
-        const hideThreshold = 160;
         const fadeDuration = 250; // keep in sync with nav.fading in navigation.css
+        const hysteresis = 8; // small gap between show/hide points to prevent flickering
         let fadeTimer = null;
+
+        // Where the original (in-page) header ends, measured from the top of the page.
+        // While the nav is floating (or still fading out), the placeholder holds its place in the page.
+        function getNavBottom() {
+            const el = placeholder.style.display === 'block' ? placeholder : nav;
+            return el.offsetTop + el.offsetHeight;
+        }
 
         function updateNav() {
             const currentScrollY = window.scrollY;
-            
-            // Use different thresholds for showing vs hiding to prevent flickering
+            const navBottom = getNavBottom();
+
+            // Show the floating nav once the original header has scrolled fully out of view,
+            // and fade it out as soon as the original header starts coming back into view
+            const showThreshold = navBottom + hysteresis;
+            const hideThreshold = navBottom;
+
             if (!isSticky && currentScrollY > showThreshold) {
                 isSticky = true;
                 
