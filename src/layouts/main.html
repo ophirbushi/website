@@ -12,13 +12,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles/main.css">
   <meta name="description" content="{{description}}" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://yeshuablog.me{{url}}" />
+  <link rel="canonical" href="{{canonical}}" />
+  <link rel="alternate" type="application/rss+xml" title="ישוע בלוג" href="/rss.xml" />
+  <meta property="og:type" content="{{ogType}}" />
+  <meta property="og:url" content="{{canonical}}" />
   <meta property="og:site_name" content="ישוע בלוג" />
   <meta property="og:locale" content="he_IL" />
   <meta property="og:title" content="{{title}}" />
   <meta property="og:description" content="{{description}}" />
   <meta property="og:image" content="https://yeshuablog.me{{image}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {{headExtra}}
 
   <script>
     var _paq = window._paq = window._paq || [];
@@ -75,10 +79,10 @@
 
       <!-- Desktop nav links -->
       <div class="nav-links desktop-nav">
-        <a href="/blog.html" data-track-category="Navigation" data-track-action="Click" data-track-name="Blog">לקרוא</a>
-        <a href="/about.html" data-track-category="Navigation" data-track-action="Click"
+        <a href="/blog" data-track-category="Navigation" data-track-action="Click" data-track-name="Blog">לקרוא</a>
+        <a href="/about" data-track-category="Navigation" data-track-action="Click"
           data-track-name="About">אודות</a>
-        <a href="/contact.html" data-track-category="Navigation" data-track-action="Click" data-track-name="Contact">
+        <a href="/contact" data-track-category="Navigation" data-track-action="Click" data-track-name="Contact">
           צרו קשר
         </a>
         <a href="https://bible.new/read/" target="_blank" rel="noopener" class="nav-bible-link"
@@ -101,11 +105,11 @@
       <!-- Mobile menu -->
       <div class="mobile-menu" id="mobile-menu">
         <div class="mobile-menu-content">
-          <a href="/blog.html" data-track-category="Navigation" data-track-action="Click"
+          <a href="/blog" data-track-category="Navigation" data-track-action="Click"
             data-track-name="Blog Mobile">לקרוא</a>
-          <a href="/about.html" data-track-category="Navigation" data-track-action="Click"
+          <a href="/about" data-track-category="Navigation" data-track-action="Click"
             data-track-name="About Mobile">אודות</a>
-          <a href="/contact.html" data-track-category="Navigation" data-track-action="Click"
+          <a href="/contact" data-track-category="Navigation" data-track-action="Click"
             data-track-name="Contact Mobile">צרו קשר</a>
           <button class="mobile-search-toggle" id="mobile-search-toggle">
             <!-- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -150,9 +154,9 @@
       <div class="footer-section footer-links-section">
         <h3>ניווט באתר</h3>
         <div class="footer-links">
-          <a href="/blog.html" data-track-category="Footer" data-track-action="Click" data-track-name="Blog">הבלוג</a>
-          <a href="/about.html" data-track-category="Footer" data-track-action="Click" data-track-name="About">אודות</a>
-          <a href="/contact.html" data-track-category="Footer" data-track-action="Click" data-track-name="Contact">צור
+          <a href="/blog" data-track-category="Footer" data-track-action="Click" data-track-name="Blog">הבלוג</a>
+          <a href="/about" data-track-category="Footer" data-track-action="Click" data-track-name="About">אודות</a>
+          <a href="/contact" data-track-category="Footer" data-track-action="Click" data-track-name="Contact">צור
             קשר</a>
         </div>
       </div>

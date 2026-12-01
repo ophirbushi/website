@@ -341,272 +341,193 @@
     // ========================================
     // MATOMO TRACKING
     // ========================================
-    
-    // Helper function to track events
+    // Clicks are tracked from data-track-category / -action / -name attributes in the HTML,
+    // so a new button only needs those attributes. Page views, outlinks and time on page
+    // (heartbeat) are set up in the layout.
+
     function trackEvent(category, action, name, value) {
-        if (typeof _paq !== 'undefined') {
-            _paq.push(['trackEvent', category, action, name, value]);
-        }
+        if (typeof _paq === 'undefined') return;
+        const event = ['trackEvent', category, action];
+        if (name) event.push(name);
+        if (name && typeof value === 'number') event.push(value);
+        _paq.push(event);
     }
 
-    // Track CTA clicks
-    function initCTATracking() {
-        // Primary CTA buttons
-        document.querySelectorAll('.cta-btn, .cta-btn.primary').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const btnText = this.textContent.trim();
-                const href = this.getAttribute('href') || '';
-                trackEvent('CTA', 'Click', btnText, null);
-            });
-        });
+    function initClickTracking() {
+        document.addEventListener('click', function (e) {
+            // Post cards (homepage, blog page, related posts)
+            const card = e.target.closest('.post-card');
+            if (card) {
+                const title = card.querySelector('.post-card-title, h3, h2')?.textContent.trim() || 'Unknown Post';
+                const category = card.closest('.related-posts') ? 'Related Posts' : 'Post Card';
+                trackEvent(category, 'Click', title);
+                return;
+            }
 
-        // Hero links (external site links)
-        document.querySelectorAll('.hero-link').forEach(link => {
-            link.addEventListener('click', function() {
-                const linkText = this.querySelector('span')?.textContent || this.textContent.trim();
-                const href = this.getAttribute('href') || '';
-                trackEvent('Hero Link', 'Click', linkText, null);
-            });
-        });
+            // Search results
+            const result = e.target.closest('.search-result-item');
+            if (result) {
+                const title = result.querySelector('.search-result-title')?.textContent.trim() || 'Unknown';
+                trackEvent('Search', 'Result Click', title);
+                return;
+            }
 
-        // Partner links in go-deeper section
-        document.querySelectorAll('.partner-links a').forEach(link => {
-            link.addEventListener('click', function() {
-                const linkText = this.textContent.trim();
-                trackEvent('Partner Link', 'Click', linkText, null);
-            });
-        });
+            // Logo
+            if (e.target.closest('.logo')) {
+                trackEvent('Navigation', 'Click', 'Logo/Home');
+                return;
+            }
 
-        // "See all posts" link
-        document.querySelectorAll('.see-all').forEach(link => {
-            link.addEventListener('click', function() {
-                trackEvent('Navigation', 'Click', 'See All Posts', null);
-            });
-        });
-
-        // Back to blog link
-        document.querySelectorAll('.back-link').forEach(link => {
-            link.addEventListener('click', function() {
-                trackEvent('Navigation', 'Click', 'Back to Blog', null);
-            });
-        });
-
-        // Post card clicks
-        document.querySelectorAll('.post-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const postTitle = this.querySelector('h3, h2')?.textContent || 'Unknown Post';
-                trackEvent('Post Card', 'Click', postTitle, null);
-            });
-        });
-
-        // Footer links
-        document.querySelectorAll('.footer-links a').forEach(link => {
-            link.addEventListener('click', function() {
-                const linkText = this.textContent.trim();
-                trackEvent('Footer Link', 'Click', linkText, null);
-            });
-        });
-
-        // Navigation links
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', function() {
-                const linkText = this.textContent.trim();
-                const isExternal = this.getAttribute('target') === '_blank';
-                trackEvent('Navigation', 'Click', linkText, isExternal ? 1 : 0);
-            });
-        });
-
-        // Logo click
-        document.querySelectorAll('.logo').forEach(logo => {
-            logo.addEventListener('click', function() {
-                trackEvent('Navigation', 'Click', 'Logo/Home', null);
-            });
-        });
-
-        // Related posts clicks
-        document.querySelectorAll('.related-posts .post-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const postTitle = this.querySelector('.post-card-title, h3, h2')?.textContent || 'Unknown Post';
-                trackEvent('Related Posts', 'Click', postTitle, null);
-            });
+            // Anything marked up with data-track-* attributes
+            const el = e.target.closest('[data-track-category]');
+            if (el) {
+                trackEvent(
+                    el.dataset.trackCategory,
+                    el.dataset.trackAction || 'Click',
+                    el.dataset.trackName || el.textContent.trim().slice(0, 80)
+                );
+            }
         });
     }
 
-    // Track search interactions
+    // Site search report (Matomo › Behaviour › Site Search)
     function initSearchTracking() {
         const searchInput = document.getElementById('search-input');
-        const searchToggle = document.getElementById('search-toggle');
-        let searchDebounce = null;
+        if (!searchInput) return;
+        let debounce = null;
 
-        if (searchToggle) {
-            searchToggle.addEventListener('click', function() {
-                trackEvent('Search', 'Toggle', 'Search Opened', null);
-            });
-        }
-
-        if (searchInput) {
-            // Track when user performs a search (debounced)
-            searchInput.addEventListener('input', function() {
-                clearTimeout(searchDebounce);
-                const query = this.value.trim();
-                
-                if (query.length >= 2) {
-                    searchDebounce = setTimeout(() => {
-                        trackEvent('Search', 'Query', query, query.length);
-                        // Also use Matomo's built-in site search tracking
-                        if (typeof _paq !== 'undefined') {
-                            _paq.push(['trackSiteSearch', query, false, false]);
-                        }
-                    }, 1000); // Wait 1 second after typing stops
-                }
-            });
-
-            // Track search result clicks
-            document.addEventListener('click', function(e) {
-                const resultItem = e.target.closest('.search-result-item');
-                if (resultItem) {
-                    const title = resultItem.querySelector('.search-result-title')?.textContent || 'Unknown';
-                    trackEvent('Search', 'Result Click', title, null);
-                }
-            });
-        }
+        searchInput.addEventListener('input', function () {
+            clearTimeout(debounce);
+            const query = this.value.trim();
+            if (query.length < 2) return;
+            debounce = setTimeout(() => {
+                if (typeof _paq === 'undefined') return;
+                const count = document.querySelectorAll('#search-results .search-result-item').length;
+                _paq.push(['trackSiteSearch', query, false, count]);
+            }, 1200);
+        });
     }
 
-    // Track scroll depth on article pages
+    // How far readers get through the post text itself (not the header image or footer)
     function initScrollTracking() {
-        const article = document.querySelector('.article-content, article, .post-content');
-        if (!article) return;
+        const text = document.querySelector('main > article .prose');
+        if (!text) return;
 
         const milestones = [25, 50, 75, 100];
-        const trackedMilestones = new Set();
+        const reached = new Set();
+        const pageTitle = document.title.split('|')[0].trim();
         let ticking = false;
 
-        function checkScrollDepth() {
-            const articleRect = article.getBoundingClientRect();
-            const articleTop = window.scrollY + articleRect.top;
-            const articleHeight = article.offsetHeight;
-            const scrollPosition = window.scrollY + window.innerHeight;
-            const articleEnd = articleTop + articleHeight;
-            
-            const percentScrolled = Math.min(100, Math.round(
-                ((scrollPosition - articleTop) / articleHeight) * 100
-            ));
-
-            milestones.forEach(milestone => {
-                if (percentScrolled >= milestone && !trackedMilestones.has(milestone)) {
-                    trackedMilestones.add(milestone);
-                    const pageTitle = document.title.split('|')[0].trim();
-                    trackEvent('Scroll Depth', `${milestone}%`, pageTitle, milestone);
+        function check() {
+            ticking = false;
+            const rect = text.getBoundingClientRect();
+            const seen = window.innerHeight - rect.top;
+            const percent = Math.min(100, Math.round((seen / rect.height) * 100));
+            milestones.forEach(m => {
+                if (percent >= m && !reached.has(m)) {
+                    reached.add(m);
+                    trackEvent('Scroll Depth', m + '%', pageTitle, m);
                 }
             });
-
-            ticking = false;
         }
 
-        window.addEventListener('scroll', function() {
+        window.addEventListener('scroll', function () {
             if (!ticking) {
-                requestAnimationFrame(checkScrollDepth);
                 ticking = true;
+                requestAnimationFrame(check);
             }
         }, { passive: true });
     }
 
-    // Track content impressions using Intersection Observer
-    function initContentImpressions() {
-        if (typeof _paq === 'undefined') return;
-
-        // Enable content tracking in Matomo
-        _paq.push(['enableHeartBeatTimer']);
-
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.5 // Element is 50% visible
-        };
-
-        const trackedElements = new Set();
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const elementId = el.dataset.trackId || el.className;
-                    
-                    if (!trackedElements.has(el)) {
-                        trackedElements.add(el);
-                        
-                        const contentName = el.dataset.trackName || getContentName(el);
-                        const contentPiece = el.dataset.trackPiece || 'default';
-                        
-                        trackEvent('Content Impression', 'View', contentName, null);
-                    }
-                }
-            });
-        }, observerOptions);
-
-        // Track specific elements
-        const elementsToTrack = [
-            { selector: '.hero', name: 'Hero Section' },
-            { selector: '.go-deeper-cta', name: 'Go Deeper CTA' },
-            { selector: '.related-widget', name: 'Related Posts Section' },
-            { selector: '.recent-posts', name: 'Recent Posts Section' },
-            { selector: '.article-content, article, .post-content', name: 'Article Content' },
-            { selector: '.hero-links', name: 'Hero Links' },
-            { selector: '.cta-grid', name: 'CTA Grid' },
-            { selector: '.footer-content', name: 'Footer' }
-        ];
-
-        elementsToTrack.forEach(({ selector, name }) => {
-            document.querySelectorAll(selector).forEach(el => {
-                el.dataset.trackName = name;
-                observer.observe(el);
-            });
-        });
-
-        // Track individual post cards impression
-        document.querySelectorAll('.post-card').forEach((card, index) => {
-            const postTitle = card.querySelector('.post-card-title, h3, h2')?.textContent || `Post ${index + 1}`;
-            card.dataset.trackName = `Post Card: ${postTitle}`;
-            observer.observe(card);
-        });
-    }
-
-    function getContentName(el) {
-        if (el.classList.contains('hero')) return 'Hero Section';
-        if (el.classList.contains('go-deeper-cta')) return 'Go Deeper CTA';
-        if (el.classList.contains('related-widget')) return 'Related Posts';
-        if (el.classList.contains('post-card')) {
-            const title = el.querySelector('.post-card-title, h3, h2')?.textContent;
-            return title ? `Post Card: ${title}` : 'Post Card';
-        }
-        return el.className || 'Unknown Element';
-    }
-
-    // Track time on page for articles
-    function initTimeOnPageTracking() {
-        const article = document.querySelector('.article-content, article, .post-content');
-        if (!article) return;
-
-        const startTime = Date.now();
-        const pageTitle = document.title.split('|')[0].trim();
-
-        // Track when user leaves the page
-        window.addEventListener('beforeunload', function() {
-            const timeSpent = Math.round((Date.now() - startTime) / 1000);
-            // Use sendBeacon for reliable tracking on page exit
-            if (typeof _paq !== 'undefined') {
-                _paq.push(['trackEvent', 'Engagement', 'Time on Article', pageTitle, timeSpent]);
-            }
-        });
-    }
-
-    // Initialize all Matomo tracking
     function initMatomoTracking() {
-        initCTATracking();
+        initClickTracking();
         initSearchTracking();
         initScrollTracking();
-        initContentImpressions();
-        initTimeOnPageTracking();
+    }
+
+    // ========================================
+    // SHARE BUTTONS (end of post)
+    // ========================================
+
+    function initShareButtons() {
+        const box = document.querySelector('.share-box');
+        if (!box) return;
+
+        const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href.split('?')[0];
+        const title = document.title.split('|')[0].trim();
+
+        // Tag shared links so visits from shares show up as their own campaign in Matomo
+        const tagged = source => `${canonical}?mtm_campaign=share&mtm_source=${source}`;
+
+        const links = {
+            whatsapp: `https://wa.me/?text=${encodeURIComponent(title + '\n' + tagged('whatsapp'))}`,
+            facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(tagged('facebook'))}`,
+            telegram: `https://t.me/share/url?url=${encodeURIComponent(tagged('telegram'))}&text=${encodeURIComponent(title)}`
+        };
+
+        box.querySelectorAll('[data-share]').forEach(btn => {
+            const kind = btn.dataset.share;
+            if (links[kind]) btn.href = links[kind];
+        });
+
+        const copyBtn = box.querySelector('[data-share="copy"]');
+        if (copyBtn) {
+            const label = copyBtn.querySelector('.share-copy-label');
+            copyBtn.addEventListener('click', async function () {
+                const url = tagged('copy');
+                // On phones, open the system share sheet when available
+                if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+                    try { await navigator.share({ title, url }); } catch (e) { /* closed by user */ }
+                    return;
+                }
+                try {
+                    await navigator.clipboard.writeText(url);
+                    copyBtn.classList.add('copied');
+                    if (label) label.textContent = 'הקישור הועתק';
+                    setTimeout(() => {
+                        copyBtn.classList.remove('copied');
+                        if (label) label.textContent = 'העתקת קישור';
+                    }, 2500);
+                } catch (e) {
+                    window.prompt('העתיקו את הקישור:', url);
+                }
+            });
+        }
+    }
+
+    // ========================================
+    // CONTACT FORM (Netlify Forms)
+    // ========================================
+
+    function initContactForm() {
+        const form = document.getElementById('contact-form');
+        if (!form) return;
+        const status = form.querySelector('.form-status');
+        const button = form.querySelector('button[type="submit"]');
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            status.classList.remove('error');
+            status.textContent = 'שולח…';
+            button.disabled = true;
+            try {
+                const body = new URLSearchParams(new FormData(form)).toString();
+                const res = await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                trackEvent('Contact', 'Submit', 'Contact Form');
+                form.reset();
+                status.textContent = 'תודה! ההודעה נשלחה, ואחזור אליכם בהקדם.';
+            } catch (err) {
+                status.classList.add('error');
+                status.textContent = 'משהו השתבש בשליחה. נסו שוב בעוד רגע.';
+            } finally {
+                button.disabled = false;
+            }
+        });
     }
 
     // ========================================
@@ -683,6 +604,8 @@
             handleStickyNav();
             initHamburgerMenu();
             initMatomoTracking();
+            initShareButtons();
+            initContactForm();
             initRevealOnScroll();
             initProgressBar();
         });
@@ -691,6 +614,8 @@
         handleStickyNav();
         initHamburgerMenu();
         initMatomoTracking();
+        initShareButtons();
+        initContactForm();
         initRevealOnScroll();
         initProgressBar();
     }

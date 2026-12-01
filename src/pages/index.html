@@ -8,6 +8,13 @@
             יומן מסע על החיפוש אחר אמת בעולם רועש. בלי תשובות מוכנות מראש, אלא עם רצון פשוט להבין איך הדרך של ישוע פוגשת
             אותנו בלב, בשכל ובחיים עצמם.
         </p>
+        <div class="hero-cta">
+            <a href="{{latest-post-url}}" class="hero-cta-btn" data-track-category="Hero"
+                data-track-action="Start Reading" data-track-name="Latest Post">להתחיל לקרוא</a>
+            <a href="#recent-posts" class="hero-cta-secondary" data-track-category="Hero"
+                data-track-action="Click" data-track-name="All Recent Posts">לכל הפוסטים האחרונים</a>
+        </div>
+        <p class="hero-links-label">אתרים מומלצים</p>
         <div class="hero-links" data-matomo-name="hero-external-links">
             <a href="https://igod.co.il/" target="_blank" class="hero-link igod" data-track-category="Hero"
                 data-track-action="External Link" data-track-name="iGod">
@@ -68,12 +75,12 @@
     <span class="hero-scroll" aria-hidden="true"></span>
 </section>
 
-<section class="recent-posts">
+<section class="recent-posts" id="recent-posts">
     <div class="container">
         <h2>פוסטים אחרונים</h2>
         {{posts:12}}
         <div class="see-all-container">
-            <a href="/blog.html" class="see-all" data-track-category="Navigation" data-track-action="Click"
+            <a href="/blog" class="see-all" data-track-category="Navigation" data-track-action="Click"
                 data-track-name="See All Posts">
                 לכל הפוסטים
             </a>

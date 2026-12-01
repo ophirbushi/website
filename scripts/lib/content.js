@@ -3,6 +3,7 @@ const path = require('path');
 const { marked } = require('marked');
 const matter = require('gray-matter');
 const { readFile } = require('./assets');
+const seo = require('./seo');
 
 // Cache for partials to avoid reading the same file multiple times
 const partialsCache = {};
@@ -145,7 +146,8 @@ function scanPosts(srcDir) {
       outputFilename: postFile.outputFilename,
       isMarkdown,
       slug: postFile.filename.replace(/\.(html|md)$/, ''),
-      url: `/posts/${postFile.outputFilename}`,
+      // Public address without .html (the host serves clean URLs)
+      url: `/posts/${postFile.outputFilename.replace(/\.html$/, '')}`,
       title: metadata.title || postFile.filename.replace(/\.(html|md)$/, ''),
       date: metadata.date || '',
       excerpt: metadata.excerpt || '',
@@ -249,6 +251,12 @@ function processPostLists(content, posts, useGrid = false, currentPostUrl = null
     return useGrid ? generatePostGrid(posts, maxPosts) : generatePostList(posts, maxPosts);
   });
 
+  // {{latest-post-url}} / {{latest-post-title}}: newest post (for "start reading" buttons)
+  if (posts.length) {
+    content = content.replace(/\{\{latest-post-url\}\}/g, () => posts[0].url);
+    content = content.replace(/\{\{latest-post-title\}\}/g, () => posts[0].title);
+  }
+
   // Match {{related-posts:N}} pattern for related posts on article pages
   content = content.replace(/\{\{related-posts(?::(\d+))?\}\}/g, (match, limit) => {
     const maxPosts = limit ? parseInt(limit) : 3;
@@ -287,9 +295,10 @@ function renderTemplate(content, layout, partialsDir, posts = [], data = {}) {
   output = processPostLists(output, posts, useGrid, currentPostUrl);
 
   // Replace all {{key}} with data values
+  // (function replacement so "$" in values is inserted literally)
   Object.keys(data).forEach(key => {
     const regex = new RegExp(`{{${key}}}`, 'g');
-    output = output.replace(regex, data[key]);
+    output = output.replace(regex, () => String(data[key]));
   });
 
   return output;
@@ -417,10 +426,9 @@ ${indentedContent}
   const title = [metadata.title || (postData && postData.title), 'ישוע בלוג'].filter(seg => seg).join(' | ');
   // Page description for search engines and link previews:
   // description / תיאור if given, otherwise the post excerpt (תקציר), otherwise the site-wide default
-  const SITE_DESCRIPTION = 'יומן מסע על החיפוש אחר אמת בעולם רועש. בלי תשובות מוכנות מראש, אלא עם רצון פשוט להבין איך הדרך של ישוע פוגשת אותנו בלב, בשכל ובחיים עצמם.';
-  const description = escapeAttr(
-    metadata.description || metadata['תיאור'] || (postData && postData.excerpt) || SITE_DESCRIPTION
-  );
+  const plainDescription =
+    metadata.description || metadata['תיאור'] || (postData && postData.excerpt) || seo.SITE_DESCRIPTION;
+  const description = escapeAttr(plainDescription);
   
   // Determine OG image: use post thumbnail if available, otherwise fallback
   const image = (postData && postData.thumbnail) || '/bg-extended.png';
@@ -429,6 +437,13 @@ ${indentedContent}
   const fileUrl = postData ? postData.url : (pagePath.endsWith('index.html') ? '/' : '/' + path.basename(pagePath));
   // Public address without the .html extension (the host serves pages at clean URLs)
   const url = fileUrl.replace(/\.html$/, '');
+  const canonical = seo.absolute(url);
+
+  // Post pages are articles; everything else is the website
+  const ogType = postData ? 'article' : 'website';
+  const headExtra = postData
+    ? [seo.postMetaTags(postData), seo.postJsonLd(postData, plainDescription)].join('\n  ')
+    : (isHomepage ? seo.websiteJsonLd() : '');
 
   // Render the page
   return renderTemplate(processedContent, layout, partialsDir, posts, {
@@ -436,6 +451,9 @@ ${indentedContent}
     description,
     image,
     url,
+    canonical,
+    ogType,
+    headExtra,
     year: new Date().getFullYear(),
     currentPostUrl: postData ? postData.url : null,
     useGrid
@@ -477,6 +495,20 @@ function generatePostsJson(posts, publicDir) {
   console.log('✅ Generated posts.json');
 }
 
+// Render a post's body as standalone HTML (for the RSS feed)
+function renderPostBody(post) {
+  const raw = readFile(post.sourcePath);
+  let html;
+  if (post.isMarkdown) {
+    html = marked(matter(raw).content);
+  } else {
+    html = raw.replace(/<!--[\s\S]*?-->/g, '');
+  }
+  return html
+    .replace(/\{\{[^}]+\}\}/g, '')
+    .replace(/(src|href)="\/(?!\/)/g, `$1="${seo.SITE_URL}/`);
+}
+
 // Clear partials cache
 function clearPartialsCache() {
   Object.keys(partialsCache).forEach(key => delete partialsCache[key]);
@@ -495,5 +527,6 @@ module.exports = {
   renderTemplate,
   processPage,
   generatePostsJson,
+  renderPostBody,
   clearPartialsCache
 };

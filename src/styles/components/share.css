@@ -1,0 +1,59 @@
+/* === Share buttons (end of post) === */
+.share-box {
+    margin: var(--space-lg) 0 0;
+    padding: 1.5rem 1.25rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.share-title {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1rem;
+}
+
+.share-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.share-btn:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+    border-color: var(--accent);
+}
+
+.share-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.share-whatsapp svg { color: #1FA855; }
+.share-facebook svg { color: #1877F2; }
+.share-telegram svg { color: #229ED9; }
+.share-copy svg { color: var(--accent); }
+
+.share-btn.copied {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}

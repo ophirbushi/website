@@ -17,10 +17,30 @@
             </p>
 
             <div class="contact-methods">
-                <div class="contact-method">
-                    <h2>דואר אלקטרוני</h2>
-                    <p>הדרך הטובה ביותר ליצור קשר היא באמצעות אימייל:</p>
-                    <a href="mailto:ophirbushi@gmail.com" class="contact-email">ophirbushi@gmail.com</a>
+                <div class="contact-method contact-form-card">
+                    <h2>שלחו הודעה</h2>
+                    <p>כתבו כאן ואחזור אליכם. אם תרצו תשובה, השאירו כתובת אימייל.</p>
+                    <form name="contact" method="POST" action="/contact-thanks" data-netlify="true"
+                        netlify-honeypot="bot-field" class="contact-form" id="contact-form">
+                        <input type="hidden" name="form-name" value="contact">
+                        <p class="hidden-field" aria-hidden="true">
+                            <label>לא למלא: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                        </p>
+                        <div class="form-row">
+                            <label for="cf-name">שם <span class="optional">(לא חובה)</span></label>
+                            <input id="cf-name" name="name" type="text" autocomplete="name">
+                        </div>
+                        <div class="form-row">
+                            <label for="cf-email">אימייל לתשובה <span class="optional">(לא חובה)</span></label>
+                            <input id="cf-email" name="email" type="email" autocomplete="email" dir="ltr">
+                        </div>
+                        <div class="form-row">
+                            <label for="cf-message">ההודעה שלכם</label>
+                            <textarea id="cf-message" name="message" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="contact-email contact-submit">שליחה</button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
 
                 <div class="contact-method">

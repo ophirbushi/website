@@ -142,7 +142,12 @@ function createServer() {
     }
 
     // Serve files
-    let filePath = path.join(PUBLIC_DIR, req.url === '/' ? 'index.html' : req.url);
+    // Ignore query strings (e.g. ?utm_...) and serve clean URLs (/about -> about.html) like the host does
+    const reqPath = decodeURIComponent(req.url.split('?')[0]);
+    let filePath = path.join(PUBLIC_DIR, reqPath === '/' ? 'index.html' : reqPath);
+    if (!path.extname(filePath) && !fs.existsSync(filePath) && fs.existsSync(filePath + '.html')) {
+      filePath += '.html';
+    }
 
     // Set a timeout for the request
     const requestTimeout = setTimeout(() => {

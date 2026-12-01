@@ -5,8 +5,10 @@ const {
   scanPosts, 
   processPage, 
   generatePostsJson, 
+  renderPostBody,
   clearPartialsCache 
 } = require('./lib/content');
+const { generateSitemap, generateRobots, generateRss } = require('./lib/seo');
 
 const SRC_DIR = path.join(__dirname, '../src');
 const PUBLIC_DIR = path.join(__dirname, '../public');
@@ -71,6 +73,14 @@ function build() {
       console.log(`✅ Built post: ${postData.relativePath} → ${postData.outputFilename}`);
     });
   }
+
+  // Search-engine files: sitemap, robots, RSS feed
+  const pageUrls = pages
+    .filter(p => !['404.html', 'contact-thanks.html'].includes(p))
+    .map(p => (p === 'index.html' ? '/' : '/' + p.replace(/\.html$/, '')));
+  generateSitemap(posts, pageUrls, PUBLIC_DIR);
+  generateRobots(PUBLIC_DIR);
+  generateRss(posts, PUBLIC_DIR, renderPostBody);
 
   // Copy assets
   copyAssets(SRC_DIR, PUBLIC_DIR);
