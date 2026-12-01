@@ -308,18 +308,6 @@
     box-shadow: 0 16px 32px -10px rgba(201, 146, 46, 0.85);
 }
 
-.hero-cta-secondary {
-    color: inherit;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    opacity: 0.9;
-}
-
-.hero-cinematic .hero-cta-secondary {
-    color: #FDFCF9;
-}
-
 .hero-links-label {
     margin-top: var(--space-lg);
     margin-bottom: 0;
