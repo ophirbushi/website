@@ -5,6 +5,21 @@ const SITE_URL = 'https://yeshuablog.me';
 const SITE_NAME = 'ישוע בלוג';
 const SITE_DESCRIPTION = 'יומן מסע על החיפוש אחר אמת בעולם רועש. בלי תשובות מוכנות מראש, אלא עם רצון פשוט להבין איך הדרך של ישוע פוגשת אותנו בלב, בשכל ובחיים עצמם.';
 const AUTHOR = 'אופיר';
+const LOGO_URL = SITE_URL + '/apple-touch-icon.png';
+const SOCIAL_PROFILES = [
+  'https://www.facebook.com/profile.php?id=61584947383864',
+  'https://www.instagram.com/yeshua.blog/'
+];
+
+function publisherJsonLd() {
+  return {
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL + '/',
+    logo: LOGO_URL,
+    sameAs: SOCIAL_PROFILES
+  };
+}
 
 // Posts use dd-mm-yyyy dates. Returns a Date at noon Israel time (UTC+2) or null.
 function parsePostDate(dateStr) {
@@ -48,7 +63,8 @@ function websiteJsonLd() {
     name: SITE_NAME,
     url: SITE_URL + '/',
     inLanguage: 'he-IL',
-    description: SITE_DESCRIPTION
+    description: SITE_DESCRIPTION,
+    publisher: publisherJsonLd()
   });
 }
 
@@ -63,7 +79,7 @@ function postJsonLd(post, description) {
     mainEntityOfPage: absolute(post.url),
     url: absolute(post.url),
     author: { '@type': 'Person', name: AUTHOR, url: SITE_URL + '/about' },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/' }
+    publisher: publisherJsonLd()
   };
   if (published) {
     data.datePublished = published;
