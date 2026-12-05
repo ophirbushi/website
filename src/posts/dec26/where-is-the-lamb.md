@@ -5,7 +5,7 @@
 תגיות: קורבנות, גן עדן, עקדת יצחק, פסח, יום הכיפורים, שה האלוהים, הפרוכת, ישוע
 מזעורית: /images/tonia-kraakman-K2CBTXNhzQg-unsplash.jpg
 # טיוטה: מוצג רק ב-localhost. למחוק את השורה כשמוכן לפרסום
-טיוטה: true
+טיוטה: false
 ---
 
 ![שה. צילום: Tonia Kraakman](/images/tonia-kraakman-K2CBTXNhzQg-unsplash.jpg)
