@@ -557,6 +557,11 @@ function renderPostBody(post) {
     html = raw.replace(/<!--[\s\S]*?-->/g, '');
   }
   return html
+    // use the lighter WebP copies, same as on the web pages
+    .replace(/(<img\s[^>]*?src=")([^"]+)(")/g, (m, pre, src, post) => {
+      const info = imageInfo(src);
+      return info ? pre + info.webp + post : m;
+    })
     .replace(/\{\{[^}]+\}\}/g, '')
     .replace(/(src|href)="\/(?!\/)/g, `$1="${seo.SITE_URL}/`);
 }
