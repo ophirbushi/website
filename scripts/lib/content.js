@@ -8,6 +8,30 @@ const seo = require('./seo');
 // Cache for partials to avoid reading the same file multiple times
 const partialsCache = {};
 
+// Image manifest written by scripts/optimize-images.py: maps an original image
+// (e.g. /images/foo.jpg) to its lighter WebP copies and its pixel size.
+// Images missing from the manifest are used as-is.
+const IMAGE_MANIFEST_PATH = path.join(__dirname, '../../src/image-manifest.json');
+let imageManifest = {};
+try {
+  imageManifest = JSON.parse(fs.readFileSync(IMAGE_MANIFEST_PATH, 'utf8'));
+} catch (e) {
+  imageManifest = {};
+}
+
+function imageInfo(src) {
+  if (!src) return null;
+  try { src = decodeURI(src); } catch (e) { /* keep as-is */ }
+  return imageManifest[src] || null;
+}
+
+// Normalize the tags field ("a, b, c." or a YAML list) into a clean array
+function tagList(tags) {
+  if (!tags) return [];
+  const list = Array.isArray(tags) ? tags : String(tags).split(',');
+  return list.map(t => String(t).trim().replace(/[.\s]+$/, '')).filter(Boolean);
+}
+
 // Extract metadata from HTML comments or YAML frontmatter
 function extractMetadata(content, isMarkdown = false) {
   if (isMarkdown) {
@@ -192,7 +216,7 @@ function generatePostGrid(posts, limit = null) {
 ${postsToShow.map(post => `  <li class="post-card">
     <a href="${post.url}">
       <div class="post-card-image">
-        ${post.thumbnail ? `<img src="${post.thumbnail}" alt="${escapeAttr(post.title)}" loading="lazy" width="400" height="250">` : `<div class="post-card-image-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>`}
+        ${post.thumbnail ? `<img src="${(imageInfo(post.thumbnail) || {}).thumb || post.thumbnail}" alt="${escapeAttr(post.title)}" loading="lazy" width="400" height="250">` : `<div class="post-card-image-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>`}
       </div>
       <div class="post-card-content">
         <h3 class="post-card-title">${post.title}</h3>
@@ -265,9 +289,15 @@ function processPostLists(content, posts, useGrid = false, currentPostUrl = null
       ? posts.filter(p => p.url !== currentPostUrl)
       : posts;
     
-    // Get random posts
-    const shuffled = [...otherPosts].sort(() => 0.5 - Math.random());
-    const relatedPosts = shuffled.slice(0, maxPosts);
+    // Pick the posts that share the most tags with this one
+    // (ties go to the newer post; posts are already sorted newest first)
+    const current = currentPostUrl ? posts.find(p => p.url === currentPostUrl) : null;
+    const currentTags = new Set(tagList(current && current.tags));
+    const relatedPosts = otherPosts
+      .map((p, index) => ({ p, index, score: tagList(p.tags).filter(t => currentTags.has(t)).length }))
+      .sort((a, b) => (b.score - a.score) || (a.index - b.index))
+      .slice(0, maxPosts)
+      .map(item => item.p);
     
     return generatePostGrid(relatedPosts, null);
   });
@@ -304,6 +334,16 @@ function renderTemplate(content, layout, partialsDir, posts = [], data = {}) {
   return output;
 }
 
+// Plain share URLs, so the buttons work before (or without) JavaScript
+function shareLinks(url, title) {
+  const u = encodeURIComponent(url);
+  return {
+    shareWhatsapp: `https://wa.me/?text=${encodeURIComponent(title + '\n' + url)}`,
+    shareFacebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+    shareTelegram: `https://t.me/share/url?url=${u}&text=${encodeURIComponent(title)}`
+  };
+}
+
 // Process a single page
 function processPage(pagePath, layoutPath, partialsDir, posts = [], postData = null) {
   const pageContent = readFile(pagePath);
@@ -328,22 +368,33 @@ function processPage(pagePath, layoutPath, partialsDir, posts = [], postData = n
     // Let {{partial:name}} on its own line in Markdown render as a block (not wrapped in <p>)
     htmlContent = htmlContent.replace(/<p>\s*(\{\{partial:[a-zA-Z0-9-_]+\}\})\s*<\/p>/g, '$1');
     
-// Add loading="lazy" AND wrap image-only blocks in figure/figcaption
+// Optimize images AND wrap image-only blocks in figure/figcaption
+    let imageIndex = 0;
     htmlContent = htmlContent.replace(/<img\s+([^>]*?)>/g, (match, attrs) => {
       let newAttrs = attrs;
+      const isFirstImage = imageIndex++ === 0;
 
-      // 1. Ensure lazy loading (existing logic)
-      if (!newAttrs.includes('loading=')) {
-        newAttrs += ' loading="lazy"';
+      // 1. Swap in the WebP copy and add the real width/height (prevents layout jumps)
+      const srcMatch = newAttrs.match(/src=["']([^"']+)["']/);
+      const info = srcMatch && imageInfo(srcMatch[1]);
+      if (info) {
+        newAttrs = newAttrs.replace(srcMatch[0], `src="${info.webp}"`);
+        if (!/\bwidth=/.test(newAttrs)) newAttrs += ` width="${info.width}" height="${info.height}"`;
       }
 
-      // 2. Extract the alt text
+      // 2. The first image is the one readers see straight away, so load it at once;
+      //    the rest load lazily as the reader scrolls
+      if (!newAttrs.includes('loading=')) {
+        newAttrs += isFirstImage ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
+      }
+
+      // 3. Extract the alt text
       const altMatch = newAttrs.match(/alt=["'](.*?)["']/);
       const altText = altMatch ? altMatch[1] : '';
 
       const imgTag = `<img ${newAttrs.replace(/alt=["'](.*?)["']/, (m, a) => `alt="${escapeAttr(a)}"`)}>`;
 
-      // 3. If alt text exists, wrap in figure with caption (kept inside <p> — <figure> in <p> is invalid HTML)
+      // 4. If alt text exists, wrap in figure with caption (kept inside <p> — <figure> in <p> is invalid HTML)
       if (altText) {
         return `<span class="post-figure">
           ${imgTag}
@@ -383,7 +434,7 @@ function processPage(pagePath, layoutPath, partialsDir, posts = [], postData = n
       processedContent = `<article>
     <header>
         <h1>${postData.title}</h1>
-        <p class="meta">${formatDate(postData.date)}</p>
+        <p class="meta"><a class="byline" href="/about" rel="author">${seo.AUTHOR}</a> · <time datetime="${(seo.isoDate(postData.date) || '').slice(0, 10)}">${formatDate(postData.date)}</time></p>
     </header>
 
 ${leadingImage}    <div class="prose">
@@ -456,7 +507,8 @@ ${indentedContent}
     headExtra,
     year: new Date().getFullYear(),
     currentPostUrl: postData ? postData.url : null,
-    useGrid
+    useGrid,
+    ...shareLinks(canonical, postData ? postData.title : '')
   });
 }
 

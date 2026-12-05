@@ -86,6 +86,8 @@ html[dir="rtl"] body pre {
 
 img {
     max-width: 100%;
+    /* keep the aspect ratio when width/height attributes are set */
+    height: auto;
     display: block;
 }
 

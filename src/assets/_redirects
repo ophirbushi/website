@@ -2,3 +2,6 @@
 /matomo.js   https://merciful-coati.pikapod.net/matomo.js   200!
 /matomo.php  https://merciful-coati.pikapod.net/matomo.php  200!
 
+# Renamed posts
+/posts/dec25-quite-in-noise       /posts/dec25-quiet-in-noise   301!
+/posts/dec25-quite-in-noise.html  /posts/dec25-quiet-in-noise   301!

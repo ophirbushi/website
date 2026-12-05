@@ -179,6 +179,7 @@ module.exports = {
   SITE_URL,
   SITE_NAME,
   SITE_DESCRIPTION,
+  AUTHOR,
   parsePostDate,
   isoDate,
   absolute,

@@ -228,6 +228,8 @@ function createServer() {
         '.jpg': 'image/jpeg',
         '.jpeg': 'image/jpeg',
         '.gif': 'image/gif',
+        '.webp': 'image/webp',
+        '.avif': 'image/avif',
         '.svg': 'image/svg+xml',
         '.ico': 'image/x-icon',
         '.woff': 'font/woff',
@@ -239,7 +241,7 @@ function createServer() {
 
       try {
         // Read binary files as buffer, text files as UTF-8
-        const isBinary = ['.png', '.jpg', '.jpeg', '.gif', '.ico', '.woff', '.woff2', '.ttf'].includes(ext);
+        const isBinary = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.ico', '.woff', '.woff2', '.ttf'].includes(ext);
 
         if (isBinary) {
           const content = fs.readFileSync(filePath);

@@ -127,6 +127,15 @@ article .meta::before {
     background: var(--gold-2);
 }
 
+article .meta .byline {
+    color: var(--text);
+    font-weight: 600;
+}
+
+article .meta .byline:hover {
+    color: var(--accent-hover);
+}
+
 article>img {
     margin-bottom: var(--space-lg);
     border-radius: var(--radius-lg);
