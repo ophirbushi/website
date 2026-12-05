@@ -11,6 +11,12 @@
     "width": 1400,
     "height": 781
   },
+  "/images/aldo-houtkamp-Ot3KY2DbJr0-unsplash.jpg": {
+    "webp": "/images/aldo-houtkamp-Ot3KY2DbJr0-unsplash.webp",
+    "thumb": "/images/aldo-houtkamp-Ot3KY2DbJr0-unsplash-thumb.webp",
+    "width": 1400,
+    "height": 1050
+  },
   "/images/andra-c-taylor-jr-P0Xsx9BN7gE-unsplash.jpg": {
     "webp": "/images/andra-c-taylor-jr-P0Xsx9BN7gE-unsplash.webp",
     "thumb": "/images/andra-c-taylor-jr-P0Xsx9BN7gE-unsplash-thumb.webp",
@@ -22,6 +28,12 @@
     "thumb": "/images/ante-hamersmit-qg6MDcCWBfM-unsplash-thumb.webp",
     "width": 1400,
     "height": 787
+  },
+  "/images/caravaggio-sacrifice-of-isaac.jpg": {
+    "webp": "/images/caravaggio-sacrifice-of-isaac.webp",
+    "thumb": "/images/caravaggio-sacrifice-of-isaac-thumb.webp",
+    "width": 1400,
+    "height": 1078
   },
   "/images/eden-edited.jpg": {
     "webp": "/images/eden-edited.webp",
@@ -142,5 +154,17 @@
     "thumb": "/images/strayed-sheep-hunt-thumb.webp",
     "width": 521,
     "height": 383
+  },
+  "/images/tonia-kraakman-K2CBTXNhzQg-unsplash.jpg": {
+    "webp": "/images/tonia-kraakman-K2CBTXNhzQg-unsplash.webp",
+    "thumb": "/images/tonia-kraakman-K2CBTXNhzQg-unsplash-thumb.webp",
+    "width": 1400,
+    "height": 887
+  },
+  "/images/wyxina-tresse-sZKfK42sd_o-unsplash.jpg": {
+    "webp": "/images/wyxina-tresse-sZKfK42sd_o-unsplash.webp",
+    "thumb": "/images/wyxina-tresse-sZKfK42sd_o-unsplash-thumb.webp",
+    "width": 1400,
+    "height": 933
   }
 }

@@ -391,10 +391,10 @@ function processPage(pagePath, layoutPath, partialsDir, posts = [], postData = n
       }
 
       // 3. Extract the alt text
-      const altMatch = newAttrs.match(/alt=["'](.*?)["']/);
-      const altText = altMatch ? altMatch[1] : '';
+      const altMatch = newAttrs.match(/alt=(["'])(.*?)\1/);
+      const altText = altMatch ? altMatch[2] : '';
 
-      const imgTag = `<img ${newAttrs.replace(/alt=["'](.*?)["']/, (m, a) => `alt="${escapeAttr(a)}"`)}>`;
+      const imgTag = `<img ${newAttrs.replace(/alt=(["'])(.*?)\1/, (m, q, a) => `alt="${escapeAttr(a)}"`)}>`;
 
       // 4. If alt text exists, wrap in figure with caption (kept inside <p> — <figure> in <p> is invalid HTML)
       if (altText) {
