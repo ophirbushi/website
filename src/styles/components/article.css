@@ -291,6 +291,15 @@ body[dir="rtl"] .prose blockquote {
     margin-bottom: 0;
 }
 
+/* Source line under a quote (the last paragraph of a multi-paragraph quote,
+   e.g. "> בראשית כ״ב:ז׳"): upright, smaller and quieter than the quote itself */
+.prose blockquote p:last-child:not(:first-child) {
+    font-style: normal;
+    font-size: var(--font-sm);
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
+}
+
 /* Back link */
 .back-link {
     display: inline-flex;
