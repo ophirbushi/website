@@ -68,6 +68,8 @@
     box-shadow: var(--shadow-lg);
     z-index: 100;
     text-align: right;
+    /* the nav bar sets nowrap; let result text wrap inside the dropdown */
+    white-space: normal;
 }
 
 .search-results a {
@@ -110,6 +112,12 @@
     font-size: var(--font-base);
     color: var(--text-muted);
     margin-bottom: 0.25rem;
+    /* keep each result compact: at most two lines of excerpt */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
 .search-result-date {
