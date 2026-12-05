@@ -59,6 +59,12 @@
     "width": 1400,
     "height": 788
   },
+  "/images/jordan-river.jpg": {
+    "webp": "/images/jordan-river.webp",
+    "thumb": "/images/jordan-river-thumb.webp",
+    "width": 1280,
+    "height": 960
+  },
   "/images/kingdom-parables-favicon.png": {
     "webp": "/images/kingdom-parables-favicon.webp",
     "thumb": "/images/kingdom-parables-favicon-thumb.webp",

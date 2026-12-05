@@ -8,7 +8,7 @@
 טיוטה: true
 ---
 
-![טלה צעיר נח בשמש. צילום: Tonia Kraakman](/images/tonia-kraakman-K2CBTXNhzQg-unsplash.jpg)
+![שה. צילום: Tonia Kraakman](/images/tonia-kraakman-K2CBTXNhzQg-unsplash.jpg)
 
 ## שאלה לפני שמתחילים
 
@@ -74,7 +74,7 @@
 
 ## הנה שה האלוהים
 
-<!-- תמונה מוצעת: יאן ואן אייק, "הערצת השה המיסטי", מזבח גנט, 1432 -->
+![נהר הירדן](/images/jordan-river.jpg)
 
 כארבעים שנה לפני חורבן הבית, עמד נביא על גדת הירדן. שמו היה יוחנן המטביל. הוא ראה את ישוע מנצרת הולך לקראתו, ואמר:
 
