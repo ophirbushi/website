@@ -178,6 +178,8 @@ function scanPosts(srcDir) {
       ...metadata
     };
   })
+  // Drafts (טיוטה: true / draft: true) show only on the local dev server
+  .filter(post => !(post['טיוטה'] || post.draft) || process.env.SHOW_DRAFTS === '1')
   .sort((a, b) => {
     // Sort by date descending (newest first)
     if (!a.date || !b.date) return 0;

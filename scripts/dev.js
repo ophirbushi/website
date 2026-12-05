@@ -1,3 +1,6 @@
+// The dev server shows draft posts (טיוטה: true); production builds skip them
+process.env.SHOW_DRAFTS = '1';
+
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
