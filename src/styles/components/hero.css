@@ -1,13 +1,10 @@
 /* === Hero Section === */
 
-/* Base hero — soft light gradient (About / Contact) */
+/* Base hero — plain page background (About / Contact) */
 .hero {
     position: relative;
     padding: 5rem var(--space-md) 4rem;
-    background:
-        radial-gradient(700px 340px at 85% 0%, rgba(160, 82, 45, 0.1), transparent 60%),
-        radial-gradient(800px 420px at 10% 10%, rgba(79, 93, 47, 0.09), transparent 60%),
-        linear-gradient(180deg, var(--accent-soft) 0%, var(--bg) 100%);
+    background: transparent;
     overflow: hidden;
 }
 
@@ -167,10 +164,10 @@
     padding: 6rem var(--space-md) 5rem;
     background:
         linear-gradient(180deg,
-            rgba(13, 19, 17, 0.55) 0%,
-            rgba(13, 19, 17, 0.28) 42%,
-            rgba(13, 19, 17, 0.72) 100%),
-        url('/images/people-walking-in-fog.jpg') center 30% / cover no-repeat var(--ink);
+            rgba(38, 34, 24, 0.5) 0%,
+            rgba(38, 34, 24, 0.28) 45%,
+            rgba(30, 26, 18, 0.72) 100%),
+        url('/images/hero-path.jpg') center 40% / cover no-repeat var(--ink);
 }
 
 .hero-cinematic::after {
