@@ -476,7 +476,7 @@ ${indentedContent}
   }
 
   const layout = readFile(layoutPath);
-  const title = [metadata.title || (postData && postData.title), 'ישוע בלוג'].filter(seg => seg).join(' | ');
+  const title = [metadata.title || (postData && postData.title), 'בשבילי המקרא'].filter(seg => seg).join(' | ');
   // Page description for search engines and link previews:
   // description / תיאור if given, otherwise the post excerpt (תקציר), otherwise the site-wide default
   const plainDescription =

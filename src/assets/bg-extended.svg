@@ -1,31 +1,8 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="לוגו ישוע בלוג - תמונת שיתוף">
-  
-  <rect width="1200" height="630" fill="#F6E9E0" />
-
-  <g transform="translate(336, 235) scale(4)">
-    
-    <text 
-      x="0" 
-      y="21" 
-      fill="#A04000" 
-      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
-      font-weight="bold" 
-      font-size="22" 
-      text-anchor="start"
-      dominant-baseline="middle"
-    >ישוע בלוג</text>
-
-    <g transform="translate(102, 5) scale(0.05859375)">
-      <circle cx="256" cy="256" r="256" fill="#A04000"></circle>
-      <g transform="translate(40, 0)">
-        <path d="M360,256 C360,256 310,400 160,400 C60,400 40,256 40,256 C40,256 60,112 160,112 C310,112 360,256 360,256 Z M360,256 L440,336 M360,256 L440,176" 
-              fill="none" 
-              stroke="#F6E9E0" 
-              stroke-width="45" 
-              stroke-linecap="round" 
-              stroke-linejoin="round"></path>
-      </g>
-    </g>
-
-  </g>
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="בשבילי המקרא - תמונת שיתוף">
+  <rect width="1200" height="630" fill="#4F5D2F"/>
+  <path d="M0 470 C 200 420, 360 500, 580 450 S 940 390, 1200 430 L 1200 630 L 0 630 Z" fill="#46532A"/>
+  <path d="M0 530 C 240 495, 430 560, 710 515 S 1030 470, 1200 505 L 1200 630 L 0 630 Z" fill="#3E4A25"/>
+  <g transform="translate(800, 205) scale(1.6)"><circle cx="50" cy="50" r="48" fill="#F4EDE1"/><path d="M50 26 C 62 34, 64 44, 50 52 S 34 70, 50 84" fill="none" stroke="#4F5D2F" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="24" r="5" fill="#A0522D"/></g>
+  <text x="770" y="290" text-anchor="end" fill="#F4EDE1" font-family="'Frank Ruhl Libre', Georgia, serif" font-weight="700" font-size="96">בשבילי המקרא</text>
+  <text x="770" y="360" text-anchor="end" fill="#D9C7A7" font-family="Heebo, Arial, sans-serif" font-size="36">יומן מסע אל ישוע בתנ״ך</text>
 </svg>

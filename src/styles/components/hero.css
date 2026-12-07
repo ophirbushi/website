@@ -5,8 +5,8 @@
     position: relative;
     padding: 5rem var(--space-md) 4rem;
     background:
-        radial-gradient(700px 340px at 85% 0%, rgba(201, 146, 46, 0.1), transparent 60%),
-        radial-gradient(800px 420px at 10% 10%, rgba(28, 94, 82, 0.09), transparent 60%),
+        radial-gradient(700px 340px at 85% 0%, rgba(160, 82, 45, 0.1), transparent 60%),
+        radial-gradient(800px 420px at 10% 10%, rgba(79, 93, 47, 0.09), transparent 60%),
         linear-gradient(180deg, var(--accent-soft) 0%, var(--bg) 100%);
     overflow: hidden;
 }
@@ -150,8 +150,8 @@
 }
 
 .hero-link.kingdom-parables:hover {
-    border-color: #2E7D6F;
-    color: #2E7D6F;
+    border-color: #6B7B3D;
+    color: #6B7B3D;
 }
 
 .hero-link.the-chosen:hover {
@@ -180,7 +180,7 @@
 .hero-cinematic .hero-kicker {
     background: rgba(255, 255, 255, 0.12);
     border-color: rgba(255, 255, 255, 0.28);
-    color: var(--gold-4);
+    color: #F1E6D2;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
 }
@@ -292,20 +292,21 @@
     align-items: center;
     padding: 0.85rem 2rem;
     border-radius: var(--radius-pill);
-    background: linear-gradient(135deg, var(--gold-2) 0%, var(--gold) 100%);
-    color: var(--ink);
+    background: var(--gold);
+    color: #FDFAF4;
     font-weight: 700;
     font-size: 1.05rem;
     text-decoration: none;
-    box-shadow: 0 12px 28px -10px rgba(201, 146, 46, 0.7);
+    box-shadow: 0 12px 28px -10px rgba(160, 82, 45, 0.7);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hero-cta-btn:hover {
     transform: translateY(-2px);
     text-decoration: none;
-    color: var(--ink);
-    box-shadow: 0 16px 32px -10px rgba(201, 146, 46, 0.85);
+    background: #8A4524;
+    color: #FDFAF4;
+    box-shadow: 0 16px 32px -10px rgba(160, 82, 45, 0.85);
 }
 
 .hero-links-label {

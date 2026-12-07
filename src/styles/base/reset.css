@@ -27,8 +27,8 @@ body {
     line-height: 1.7;
     color: var(--text);
     background:
-        radial-gradient(1100px 520px at 88% -8%, rgba(28, 94, 82, 0.07), transparent 60%),
-        radial-gradient(900px 460px at 8% 4%, rgba(201, 146, 46, 0.06), transparent 55%),
+        radial-gradient(1100px 520px at 88% -8%, rgba(79, 93, 47, 0.07), transparent 60%),
+        radial-gradient(900px 460px at 8% 4%, rgba(160, 82, 45, 0.06), transparent 55%),
         var(--bg);
     background-attachment: fixed;
     margin: 0;

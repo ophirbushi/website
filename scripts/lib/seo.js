@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE_URL = 'https://yeshuablog.me';
-const SITE_NAME = 'ישוע בלוג';
+const SITE_NAME = 'בשבילי המקרא';
 const SITE_DESCRIPTION = 'יומן מסע על החיפוש אחר אמת בעולם רועש. בלי תשובות מוכנות מראש, אלא עם רצון פשוט להבין איך הדרך של ישוע פוגשת אותנו בלב, בשכל ובחיים עצמם.';
 const AUTHOR = 'אופיר';
 const LOGO_URL = SITE_URL + '/apple-touch-icon.png';

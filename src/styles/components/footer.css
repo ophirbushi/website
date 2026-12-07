@@ -3,7 +3,7 @@ footer {
     margin-top: var(--space-xl);
     padding: 3.5rem var(--space-md) 2rem;
     background:
-        radial-gradient(700px 300px at 90% 0%, rgba(201, 146, 46, 0.08), transparent 60%),
+        radial-gradient(700px 300px at 90% 0%, rgba(160, 82, 45, 0.08), transparent 60%),
         linear-gradient(180deg, #17150F 0%, #100F0B 100%);
     color: var(--ink-muted);
     font-size: var(--font-sm);

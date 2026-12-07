@@ -325,7 +325,7 @@ body[dir="rtl"] .prose blockquote {
 
 .back-link:hover {
     color: #FFFFFF;
-    box-shadow: 0 14px 34px -10px rgba(28, 94, 82, 0.5);
+    box-shadow: 0 14px 34px -10px rgba(79, 93, 47, 0.5);
     transform: translateY(-3px);
     text-decoration: none;
 }

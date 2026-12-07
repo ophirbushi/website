@@ -2,8 +2,8 @@
 .blog-hero {
     position: relative;
     background:
-        radial-gradient(640px 300px at 82% 0%, rgba(201, 146, 46, 0.1), transparent 60%),
-        radial-gradient(720px 360px at 12% 0%, rgba(28, 94, 82, 0.08), transparent 60%),
+        radial-gradient(640px 300px at 82% 0%, rgba(160, 82, 45, 0.1), transparent 60%),
+        radial-gradient(720px 360px at 12% 0%, rgba(79, 93, 47, 0.08), transparent 60%),
         linear-gradient(180deg, var(--accent-soft) 0%, var(--bg) 100%);
     padding: 4.5rem 0 3.5rem;
     text-align: center;

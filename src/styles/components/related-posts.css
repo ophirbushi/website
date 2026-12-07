@@ -4,8 +4,8 @@
     margin-bottom: var(--space-md);
     padding: var(--space-lg) var(--space-lg) calc(var(--space-lg) + 1rem);
     background:
-        radial-gradient(560px 280px at 88% 0%, rgba(201, 146, 46, 0.1), transparent 62%),
-        radial-gradient(640px 320px at 8% 0%, rgba(28, 94, 82, 0.07), transparent 62%),
+        radial-gradient(560px 280px at 88% 0%, rgba(160, 82, 45, 0.1), transparent 62%),
+        radial-gradient(640px 320px at 8% 0%, rgba(79, 93, 47, 0.07), transparent 62%),
         linear-gradient(180deg, #FFFFFF 0%, var(--widget-bg) 100%);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);

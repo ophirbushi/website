@@ -16,7 +16,7 @@ a.chosen-banner {
     color: #EAF7F6;
     background:
         radial-gradient(420px 220px at 100% 0%, rgba(1, 209, 199, 0.22), transparent 65%),
-        radial-gradient(380px 260px at 0% 100%, rgba(201, 146, 46, 0.16), transparent 60%),
+        radial-gradient(380px 260px at 0% 100%, rgba(160, 82, 45, 0.16), transparent 60%),
         linear-gradient(135deg, #0B1F21 0%, #0F3335 55%, #0A2A2B 100%);
     box-shadow: var(--shadow-lg);
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;

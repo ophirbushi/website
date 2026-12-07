@@ -1,48 +1,48 @@
-/* === CSS Variables — "The Way" theme === */
+/* === CSS Variables — "בשבילי המקרא" theme: olive, terracotta, Jerusalem stone === */
 :root {
-    /* Palette — warm ivory paper, deep viridian, amber gold */
-    --bg: #FAF8F3;
-    --surface: #FFFFFF;
-    --surface-alt: #F4F1EA;
-    --widget-bg: #F7F5EF;
-    --text: #211E19;
-    --text-muted: #6E675C;
+    /* Palette — Jerusalem stone, olive, terracotta */
+    --bg: #F6F0E5;
+    --surface: #FDFAF4;
+    --surface-alt: #F0E8DA;
+    --widget-bg: #F8F2E8;
+    --text: #2E2A22;
+    --text-muted: #6B6253;
 
     /* Deep ink (footer / CTA) */
-    --ink: #14130F;
-    --ink-soft: #1F2E29;
+    --ink: #262B18;
+    --ink-soft: #343D21;
     --ink-line: rgba(250, 248, 243, 0.09);
     --ink-text: #F2EFE7;
     --ink-muted: rgba(242, 239, 231, 0.66);
 
-    /* Accent — viridian green */
-    --accent: #1C5E52;
-    --accent-hover: #14473E;
-    --accent-light: #DCEAE4;
-    --accent-soft: #ECF3EF;
+    /* Accent — olive green */
+    --accent: #4F5D2F;
+    --accent-hover: #3E4A25;
+    --accent-light: #E2E5D2;
+    --accent-soft: #EEF0E4;
 
-    /* Gold — warm amber */
-    --gold: #C9922E;
-    --gold-1: #F1DEB2;
-    --gold-2: #DDB35B;
-    --gold-3: #B0812B;
-    --gold-4: #E7C97D;
-    --gold-soft: rgba(201, 146, 46, 0.12);
+    /* Terracotta (kept under the gold-* names for existing components) */
+    --gold: #A0522D;
+    --gold-1: #F0DCCB;
+    --gold-2: #C27B52;
+    --gold-3: #9A4E2A;
+    --gold-4: #D9A688;
+    --gold-soft: rgba(160, 82, 45, 0.12);
 
     /* Compatibility aliases (older components) */
     --aliceblue-1: var(--accent-soft);
-    --aliceblue-2: #DDE8E3;
+    --aliceblue-2: #E2E5D2;
 
     /* Borders */
-    --border: #E8E3D8;
-    --border-light: #D9D2C4;
+    --border: #E6DCC9;
+    --border-light: #D9C7A7;
 
     /* Code */
-    --code-bg: #F1EEE6;
-    --code-bg-hover: #E9E5DA;
+    --code-bg: #EFE6D6;
+    --code-bg-hover: #E7DCC8;
 
     /* Fonts */
-    --font-display: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Frank Ruhl Libre', 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-body: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
     /* Layout */
@@ -56,7 +56,7 @@
     --shadow-sm: 0 1px 2px rgba(33, 30, 25, 0.05), 0 2px 8px rgba(33, 30, 25, 0.04);
     --shadow-md: 0 4px 14px rgba(33, 30, 25, 0.08), 0 2px 4px rgba(33, 30, 25, 0.04);
     --shadow-lg: 0 18px 40px -12px rgba(33, 30, 25, 0.18), 0 6px 14px rgba(33, 30, 25, 0.06);
-    --shadow-glow: 0 12px 34px -10px rgba(28, 94, 82, 0.35);
+    --shadow-glow: 0 12px 34px -10px rgba(79, 93, 47, 0.35);
 
     /* Spacing System */
     --space-xs: 0.5rem;
