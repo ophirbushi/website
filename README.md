@@ -19,7 +19,7 @@ npm run dev
 npm run build
 ```
 
-Visit `http://localhost:3000` to see your site!
+Visit `http://localhost:3010` to see your site!
 
 ## Project Structure
 
@@ -95,7 +95,7 @@ All pages will automatically use the updated layout.
 - Keep page content in `src/pages/` focused on the unique content
 - Use the shared layout for common elements
 - CSS in `src/styles/` is automatically copied to `public/styles/`
-- The dev server runs on port 3000 by default
+- The dev server runs on port 3010 by default
 
 ## Next Steps
 

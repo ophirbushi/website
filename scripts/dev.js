@@ -6,7 +6,7 @@ const path = require('path');
 const http = require('http');
 const { build } = require('./build.js');
 
-const PORT = 3000;
+const PORT = 3010;
 const SRC_DIR = path.join(__dirname, '../src');
 const PUBLIC_DIR = path.join(__dirname, '../public');
 
