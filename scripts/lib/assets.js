@@ -69,40 +69,14 @@ function copyJs(srcDir, publicDir) {
 }
 
 
-/** copy directly to public */
+/** copy the contents of src/assets into public, recursively */
 function copyStaticAssetsDir(srcDir, publicDir) {
   const assetsDir = path.join(srcDir, 'assets');
 
   ensureDir(publicDir);
 
   if (fs.existsSync(assetsDir)) {
-    const files = fs.readdirSync(assetsDir);
-    files.forEach(file => {
-      const srcPath = path.join(assetsDir, file);
-      const destPath = path.join(publicDir, file);
-      
-      const stat = fs.statSync(srcPath);
-      
-      if (stat.isDirectory()) {
-        // Recursively copy directory
-        ensureDir(destPath);
-        const subFiles = fs.readdirSync(srcPath);
-        subFiles.forEach(subFile => {
-          const subSrcPath = path.join(srcPath, subFile);
-          const subDestPath = path.join(destPath, subFile);
-          
-          if (fs.statSync(subSrcPath).isDirectory()) {
-            // For deeper nesting, use recursive copy
-            copyDirRecursive(subSrcPath, subDestPath);
-          } else {
-            fs.copyFileSync(subSrcPath, subDestPath);
-          }
-        });
-      } else {
-        // Copy file
-        fs.copyFileSync(srcPath, destPath);
-      }
-    });
+    fs.cpSync(assetsDir, publicDir, { recursive: true });
   }
 }
 

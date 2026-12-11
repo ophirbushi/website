@@ -167,7 +167,7 @@
             rgba(38, 34, 24, 0.5) 0%,
             rgba(38, 34, 24, 0.28) 45%,
             rgba(30, 26, 18, 0.72) 100%),
-        url('/images/hero-olive-grove.jpg') center 40% / cover no-repeat var(--ink);
+        url('/images/shared/hero-olive-grove.jpg') center 40% / cover no-repeat var(--ink);
 }
 
 .hero-cinematic::after {

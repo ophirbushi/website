@@ -63,6 +63,15 @@ function build() {
     const publicPostsDir = path.join(PUBLIC_DIR, 'posts');
     ensureDir(publicPostsDir);
 
+    // Remove stale post pages (e.g. left behind after a post is renamed)
+    const expectedOutputs = new Set(posts.map(p => p.outputFilename));
+    for (const f of fs.readdirSync(publicPostsDir)) {
+      if (f.endsWith('.html') && !expectedOutputs.has(f)) {
+        fs.unlinkSync(path.join(publicPostsDir, f));
+        console.log(`🧹 Removed stale post page: ${f}`);
+      }
+    }
+
     posts.forEach(postData => {
       // Use sourcePath for reading the post content
       const rendered = processPage(postData.sourcePath, layoutPath, PARTIALS_DIR, posts, postData);

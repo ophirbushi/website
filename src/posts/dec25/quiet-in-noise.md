@@ -3,11 +3,11 @@
 תאריך: 26-12-2025
 תקציר: בעולם שבו כולם צועקים, לפעמים הצעד הכי אמיץ שאנחנו יכולים לעשות הוא פשוט להשתתק ולהקשיב. 
 תגיות: שקט, טבע, תפילה
-מזעורית: /images/ante-hamersmit-qg6MDcCWBfM-unsplash.jpg
+מזעורית: /images/dec25-quiet-in-noise/ante-hamersmit-qg6MDcCWBfM-unsplash.jpg
 ---
 
 
-![איש יושב ליד אגם](/images/ante-hamersmit-qg6MDcCWBfM-unsplash.jpg)
+![איש יושב ליד אגם](/images/dec25-quiet-in-noise/ante-hamersmit-qg6MDcCWBfM-unsplash.jpg)
 
 
 בעולם שבו כולם צועקים, לפעמים הצעד הכי אמיץ שאנחנו יכולים לעשות הוא פשוט **להשתתק ולהקשיב**. 

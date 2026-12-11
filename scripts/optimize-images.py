@@ -35,23 +35,29 @@ def make(src, dst, max_w, quality):
 
 manifest = {}
 before = after = 0
-for name in sorted(os.listdir(IMG_DIR)):
-    base, ext = os.path.splitext(name)
-    if ext.lower() not in SOURCE_EXT or base.endswith('-thumb'):
-        continue
-    src = os.path.join(IMG_DIR, name)
-    with Image.open(src) as im:
-        w, h = im.size
-    full_w, full_h = make(src, os.path.join(IMG_DIR, base + '.webp'), 1400, 80)
-    make(src, os.path.join(IMG_DIR, base + '-thumb.webp'), 800, 75)
-    before += os.path.getsize(src)
-    after += os.path.getsize(os.path.join(IMG_DIR, base + '.webp'))
-    manifest['/images/' + name] = {
-        'webp': '/images/' + base + '.webp',
-        'thumb': '/images/' + base + '-thumb.webp',
-        'width': full_w,
-        'height': full_h,
-    }
+for dirpath, dirnames, filenames in os.walk(IMG_DIR):
+    # Skip archive and hidden folders
+    dirnames[:] = sorted(d for d in dirnames if not d.startswith(('_', '.')))
+    for name in sorted(filenames):
+        base, ext = os.path.splitext(name)
+        if ext.lower() not in SOURCE_EXT or base.endswith('-thumb'):
+            continue
+        rel = os.path.relpath(os.path.join(dirpath, name), IMG_DIR).replace(os.sep, '/')
+        src = os.path.join(dirpath, name)
+        with Image.open(src) as im:
+            w, h = im.size
+        webp_rel = rel.rsplit('.', 1)[0] + '.webp'
+        thumb_rel = rel.rsplit('.', 1)[0] + '-thumb.webp'
+        full_w, full_h = make(src, os.path.join(dirpath, base + '.webp'), 1400, 80)
+        make(src, os.path.join(dirpath, base + '-thumb.webp'), 800, 75)
+        before += os.path.getsize(src)
+        after += os.path.getsize(os.path.join(dirpath, base + '.webp'))
+        manifest['/images/' + rel] = {
+            'webp': '/images/' + webp_rel,
+            'thumb': '/images/' + thumb_rel,
+            'width': full_w,
+            'height': full_h,
+        }
 
 with open(MANIFEST, 'w', encoding='utf-8') as f:
     json.dump(manifest, f, indent=2, ensure_ascii=False)

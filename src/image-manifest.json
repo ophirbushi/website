@@ -1,266 +1,188 @@
 {
-  "/images/Cole_Thomas_Expulsion_from_the_Garden_of_Eden_1828.jpg": {
-    "webp": "/images/Cole_Thomas_Expulsion_from_the_Garden_of_Eden_1828.webp",
-    "thumb": "/images/Cole_Thomas_Expulsion_from_the_Garden_of_Eden_1828-thumb.webp",
-    "width": 996,
-    "height": 720
-  },
-  "/images/Gemini_Generated_Veil_Cherubim.png": {
-    "webp": "/images/Gemini_Generated_Veil_Cherubim.webp",
-    "thumb": "/images/Gemini_Generated_Veil_Cherubim-thumb.webp",
-    "width": 1400,
-    "height": 781
-  },
-  "/images/IsaacsSacrificeRembrandt.png": {
-    "webp": "/images/IsaacsSacrificeRembrandt.webp",
-    "thumb": "/images/IsaacsSacrificeRembrandt-thumb.webp",
-    "width": 800,
-    "height": 500
-  },
-  "/images/alan-roberts-it8Mq2C6Zdk-unsplash.jpg": {
-    "webp": "/images/alan-roberts-it8Mq2C6Zdk-unsplash.webp",
-    "thumb": "/images/alan-roberts-it8Mq2C6Zdk-unsplash-thumb.webp",
-    "width": 1400,
-    "height": 931
-  },
-  "/images/aldo-houtkamp-Ot3KY2DbJr0-unsplash.jpg": {
-    "webp": "/images/aldo-houtkamp-Ot3KY2DbJr0-unsplash.webp",
-    "thumb": "/images/aldo-houtkamp-Ot3KY2DbJr0-unsplash-thumb.webp",
-    "width": 1400,
-    "height": 1050
-  },
-  "/images/andra-c-taylor-jr-P0Xsx9BN7gE-unsplash.jpg": {
-    "webp": "/images/andra-c-taylor-jr-P0Xsx9BN7gE-unsplash.webp",
-    "thumb": "/images/andra-c-taylor-jr-P0Xsx9BN7gE-unsplash-thumb.webp",
-    "width": 1400,
-    "height": 937
-  },
-  "/images/ante-hamersmit-qg6MDcCWBfM-unsplash.jpg": {
-    "webp": "/images/ante-hamersmit-qg6MDcCWBfM-unsplash.webp",
-    "thumb": "/images/ante-hamersmit-qg6MDcCWBfM-unsplash-thumb.webp",
-    "width": 1400,
-    "height": 787
-  },
-  "/images/caravaggio-sacrifice-of-isaac.jpg": {
-    "webp": "/images/caravaggio-sacrifice-of-isaac.webp",
-    "thumb": "/images/caravaggio-sacrifice-of-isaac-thumb.webp",
-    "width": 1400,
-    "height": 1078
-  },
-  "/images/eden-edited.jpg": {
-    "webp": "/images/eden-edited.webp",
-    "thumb": "/images/eden-edited-thumb.webp",
-    "width": 875,
-    "height": 612
-  },
-  "/images/eden.jpg": {
-    "webp": "/images/eden.webp",
-    "thumb": "/images/eden-thumb.webp",
-    "width": 875,
-    "height": 657
-  },
-  "/images/el-greco-disrobing-of-christ-detail.jpg": {
-    "webp": "/images/el-greco-disrobing-of-christ-detail.webp",
-    "thumb": "/images/el-greco-disrobing-of-christ-detail-thumb.webp",
-    "width": 1400,
-    "height": 1716
-  },
-  "/images/el-greco-disrobing-of-christ.jpg": {
-    "webp": "/images/el-greco-disrobing-of-christ.webp",
-    "thumb": "/images/el-greco-disrobing-of-christ-thumb.webp",
-    "width": 1400,
-    "height": 2420
-  },
-  "/images/esau-goatskin-hands-ai.jpg": {
-    "webp": "/images/esau-goatskin-hands-ai.webp",
-    "thumb": "/images/esau-goatskin-hands-ai-thumb.webp",
-    "width": 1400,
-    "height": 781
-  },
-  "/images/esau-seamless-tunic-ai.jpg": {
-    "webp": "/images/esau-seamless-tunic-ai.webp",
-    "thumb": "/images/esau-seamless-tunic-ai-thumb.webp",
-    "width": 1400,
-    "height": 781
-  },
-  "/images/esau-tunic-crucified-shadow.jpg": {
-    "webp": "/images/esau-tunic-crucified-shadow.webp",
-    "thumb": "/images/esau-tunic-crucified-shadow-thumb.webp",
-    "width": 1400,
-    "height": 781
-  },
-  "/images/flinck-isaac-blessing-jacob-detail.jpg": {
-    "webp": "/images/flinck-isaac-blessing-jacob-detail.webp",
-    "thumb": "/images/flinck-isaac-blessing-jacob-detail-thumb.webp",
-    "width": 1400,
-    "height": 1213
-  },
-  "/images/flinck-isaac-blessing-jacob.jpg": {
-    "webp": "/images/flinck-isaac-blessing-jacob.webp",
-    "thumb": "/images/flinck-isaac-blessing-jacob-thumb.webp",
-    "width": 1400,
-    "height": 1155
-  },
-  "/images/hero-olive-grove.jpg": {
-    "webp": "/images/hero-olive-grove.webp",
-    "thumb": "/images/hero-olive-grove-thumb.webp",
-    "width": 1400,
-    "height": 781
-  },
-  "/images/hero-path.jpg": {
-    "webp": "/images/hero-path.webp",
-    "thumb": "/images/hero-path-thumb.webp",
-    "width": 1400,
-    "height": 781
-  },
-  "/images/jaffar-aladdin.jpg": {
-    "webp": "/images/jaffar-aladdin.webp",
-    "thumb": "/images/jaffar-aladdin-thumb.webp",
+  "/images/dec25-aladdin/jaffar-aladdin.jpg": {
+    "webp": "/images/dec25-aladdin/jaffar-aladdin.webp",
+    "thumb": "/images/dec25-aladdin/jaffar-aladdin-thumb.webp",
     "width": 1400,
     "height": 788
   },
-  "/images/jaffar.jpg": {
-    "webp": "/images/jaffar.webp",
-    "thumb": "/images/jaffar-thumb.webp",
+  "/images/dec25-aladdin/jaffar.jpg": {
+    "webp": "/images/dec25-aladdin/jaffar.webp",
+    "thumb": "/images/dec25-aladdin/jaffar-thumb.webp",
     "width": 1400,
     "height": 788
   },
-  "/images/jordan-river-edited.jpg": {
-    "webp": "/images/jordan-river-edited.webp",
-    "thumb": "/images/jordan-river-edited-thumb.webp",
-    "width": 1400,
-    "height": 1050
-  },
-  "/images/jordan-river.jpg": {
-    "webp": "/images/jordan-river.webp",
-    "thumb": "/images/jordan-river-thumb.webp",
-    "width": 1280,
-    "height": 960
-  },
-  "/images/kingdom-parables-favicon.png": {
-    "webp": "/images/kingdom-parables-favicon.webp",
-    "thumb": "/images/kingdom-parables-favicon-thumb.webp",
-    "width": 128,
-    "height": 128
-  },
-  "/images/madox-brown-washing-feet.jpg": {
-    "webp": "/images/madox-brown-washing-feet.webp",
-    "thumb": "/images/madox-brown-washing-feet-thumb.webp",
-    "width": 1400,
-    "height": 1235
-  },
-  "/images/people-walking-in-fog.jpg": {
-    "webp": "/images/people-walking-in-fog.webp",
-    "thumb": "/images/people-walking-in-fog-thumb.webp",
-    "width": 1024,
-    "height": 687
-  },
-  "/images/photo-1441974231531-c6227db76b6e.jpg": {
-    "webp": "/images/photo-1441974231531-c6227db76b6e.webp",
-    "thumb": "/images/photo-1441974231531-c6227db76b6e-thumb.webp",
-    "width": 940,
-    "height": 626
-  },
-  "/images/photo-1469571486292-0ba58a3f068b.jpg": {
-    "webp": "/images/photo-1469571486292-0ba58a3f068b.webp",
-    "thumb": "/images/photo-1469571486292-0ba58a3f068b-thumb.webp",
+  "/images/dec25-courage-to-forgive/photo-1505189014261-0148f9aefa85.jpg": {
+    "webp": "/images/dec25-courage-to-forgive/photo-1505189014261-0148f9aefa85.webp",
+    "thumb": "/images/dec25-courage-to-forgive/photo-1505189014261-0148f9aefa85-thumb.webp",
     "width": 940,
     "height": 627
   },
-  "/images/photo-1470252649378-9c29740c9fa8.jpg": {
-    "webp": "/images/photo-1470252649378-9c29740c9fa8.webp",
-    "thumb": "/images/photo-1470252649378-9c29740c9fa8-thumb.webp",
-    "width": 940,
-    "height": 627
-  },
-  "/images/photo-1505189014261-0148f9aefa85.jpg": {
-    "webp": "/images/photo-1505189014261-0148f9aefa85.webp",
-    "thumb": "/images/photo-1505189014261-0148f9aefa85-thumb.webp",
-    "width": 940,
-    "height": 627
-  },
-  "/images/photo-1507525428034-b723cf961d3e.jpg": {
-    "webp": "/images/photo-1507525428034-b723cf961d3e.webp",
-    "thumb": "/images/photo-1507525428034-b723cf961d3e-thumb.webp",
+  "/images/dec25-dealing-with-worry/photo-1507525428034-b723cf961d3e.jpg": {
+    "webp": "/images/dec25-dealing-with-worry/photo-1507525428034-b723cf961d3e.webp",
+    "thumb": "/images/dec25-dealing-with-worry/photo-1507525428034-b723cf961d3e-thumb.webp",
     "width": 940,
     "height": 625
   },
-  "/images/photo-1517673132405-a56a62b18caf.jpg": {
-    "webp": "/images/photo-1517673132405-a56a62b18caf.webp",
-    "thumb": "/images/photo-1517673132405-a56a62b18caf-thumb.webp",
-    "width": 940,
-    "height": 623
+  "/images/dec25-faith-and-fog/people-walking-in-fog.jpg": {
+    "webp": "/images/dec25-faith-and-fog/people-walking-in-fog.webp",
+    "thumb": "/images/dec25-faith-and-fog/people-walking-in-fog-thumb.webp",
+    "width": 1024,
+    "height": 687
   },
-  "/images/photo-1519681393784-d120267933ba.jpg": {
-    "webp": "/images/photo-1519681393784-d120267933ba.webp",
-    "thumb": "/images/photo-1519681393784-d120267933ba-thumb.webp",
+  "/images/dec25-hope-in-darkness/photo-1519681393784-d120267933ba.jpg": {
+    "webp": "/images/dec25-hope-in-darkness/photo-1519681393784-d120267933ba.webp",
+    "thumb": "/images/dec25-hope-in-darkness/photo-1519681393784-d120267933ba-thumb.webp",
     "width": 940,
     "height": 627
   },
-  "/images/photo-1521106581851-da5b6457f674.jpg": {
-    "webp": "/images/photo-1521106581851-da5b6457f674.webp",
-    "thumb": "/images/photo-1521106581851-da5b6457f674-thumb.webp",
+  "/images/dec25-love-in-practice/photo-1469571486292-0ba58a3f068b.jpg": {
+    "webp": "/images/dec25-love-in-practice/photo-1469571486292-0ba58a3f068b.webp",
+    "thumb": "/images/dec25-love-in-practice/photo-1469571486292-0ba58a3f068b-thumb.webp",
     "width": 940,
-    "height": 624
+    "height": 627
   },
-  "/images/photo-1529156069898-49953e39b3ac.jpg": {
-    "webp": "/images/photo-1529156069898-49953e39b3ac.webp",
-    "thumb": "/images/photo-1529156069898-49953e39b3ac-thumb.webp",
+  "/images/dec25-moses-torah/Cole_Thomas_Expulsion_from_the_Garden_of_Eden_1828.jpg": {
+    "webp": "/images/dec25-moses-torah/Cole_Thomas_Expulsion_from_the_Garden_of_Eden_1828.webp",
+    "thumb": "/images/dec25-moses-torah/Cole_Thomas_Expulsion_from_the_Garden_of_Eden_1828-thumb.webp",
+    "width": 996,
+    "height": 720
+  },
+  "/images/dec25-moses-torah/Gemini_Generated_Veil_Cherubim.png": {
+    "webp": "/images/dec25-moses-torah/Gemini_Generated_Veil_Cherubim.webp",
+    "thumb": "/images/dec25-moses-torah/Gemini_Generated_Veil_Cherubim-thumb.webp",
+    "width": 1400,
+    "height": 781
+  },
+  "/images/dec25-moses-torah/eden-edited.jpg": {
+    "webp": "/images/dec25-moses-torah/eden-edited.webp",
+    "thumb": "/images/dec25-moses-torah/eden-edited-thumb.webp",
+    "width": 875,
+    "height": 612
+  },
+  "/images/dec25-new-beginning/photo-1470252649378-9c29740c9fa8.jpg": {
+    "webp": "/images/dec25-new-beginning/photo-1470252649378-9c29740c9fa8.webp",
+    "thumb": "/images/dec25-new-beginning/photo-1470252649378-9c29740c9fa8-thumb.webp",
+    "width": 940,
+    "height": 627
+  },
+  "/images/dec25-power-of-community/photo-1529156069898-49953e39b3ac.jpg": {
+    "webp": "/images/dec25-power-of-community/photo-1529156069898-49953e39b3ac.webp",
+    "thumb": "/images/dec25-power-of-community/photo-1529156069898-49953e39b3ac-thumb.webp",
     "width": 940,
     "height": 529
   },
-  "/images/photo-1529788295308-1eace6f67388.jpg": {
-    "webp": "/images/photo-1529788295308-1eace6f67388.webp",
-    "thumb": "/images/photo-1529788295308-1eace6f67388-thumb.webp",
+  "/images/dec25-quiet-in-noise/ante-hamersmit-qg6MDcCWBfM-unsplash.jpg": {
+    "webp": "/images/dec25-quiet-in-noise/ante-hamersmit-qg6MDcCWBfM-unsplash.webp",
+    "thumb": "/images/dec25-quiet-in-noise/ante-hamersmit-qg6MDcCWBfM-unsplash-thumb.webp",
+    "width": 1400,
+    "height": 787
+  },
+  "/images/dec25-scandal-of-choice/photo-1529788295308-1eace6f67388.jpg": {
+    "webp": "/images/dec25-scandal-of-choice/photo-1529788295308-1eace6f67388.webp",
+    "thumb": "/images/dec25-scandal-of-choice/photo-1529788295308-1eace6f67388-thumb.webp",
     "width": 940,
     "height": 626
   },
-  "/images/photo-1552423310-ba74b8de5e6f.jpg": {
-    "webp": "/images/photo-1552423310-ba74b8de5e6f.webp",
-    "thumb": "/images/photo-1552423310-ba74b8de5e6f-thumb.webp",
+  "/images/dec25-scandal-of-choice/photo-1552423310-ba74b8de5e6f.jpg": {
+    "webp": "/images/dec25-scandal-of-choice/photo-1552423310-ba74b8de5e6f.webp",
+    "thumb": "/images/dec25-scandal-of-choice/photo-1552423310-ba74b8de5e6f-thumb.webp",
     "width": 940,
     "height": 627
   },
-  "/images/ribera-isaac-jacob-crop.jpg": {
-    "webp": "/images/ribera-isaac-jacob-crop.webp",
-    "thumb": "/images/ribera-isaac-jacob-crop-thumb.webp",
+  "/images/dec25-when-answer-is-wait/photo-1441974231531-c6227db76b6e.jpg": {
+    "webp": "/images/dec25-when-answer-is-wait/photo-1441974231531-c6227db76b6e.webp",
+    "thumb": "/images/dec25-when-answer-is-wait/photo-1441974231531-c6227db76b6e-thumb.webp",
+    "width": 940,
+    "height": 626
+  },
+  "/images/dec26-esau-firstborn/esau-goatskin-hands-ai.jpg": {
+    "webp": "/images/dec26-esau-firstborn/esau-goatskin-hands-ai.webp",
+    "thumb": "/images/dec26-esau-firstborn/esau-goatskin-hands-ai-thumb.webp",
     "width": 1400,
-    "height": 875
+    "height": 781
   },
-  "/images/ribera-isaac-jacob.jpg": {
-    "webp": "/images/ribera-isaac-jacob.webp",
-    "thumb": "/images/ribera-isaac-jacob-thumb.webp",
+  "/images/dec26-esau-firstborn/esau-tunic-crucified-shadow.jpg": {
+    "webp": "/images/dec26-esau-firstborn/esau-tunic-crucified-shadow.webp",
+    "thumb": "/images/dec26-esau-firstborn/esau-tunic-crucified-shadow-thumb.webp",
     "width": 1400,
-    "height": 531
+    "height": 781
   },
-  "/images/soord-lost-sheep-landscape.jpg": {
-    "webp": "/images/soord-lost-sheep-landscape.webp",
-    "thumb": "/images/soord-lost-sheep-landscape-thumb.webp",
+  "/images/dec26-where-is-the-lamb/IsaacsSacrificeRembrandt.png": {
+    "webp": "/images/dec26-where-is-the-lamb/IsaacsSacrificeRembrandt.webp",
+    "thumb": "/images/dec26-where-is-the-lamb/IsaacsSacrificeRembrandt-thumb.webp",
+    "width": 800,
+    "height": 500
+  },
+  "/images/dec26-where-is-the-lamb/aldo-houtkamp-Ot3KY2DbJr0-unsplash.jpg": {
+    "webp": "/images/dec26-where-is-the-lamb/aldo-houtkamp-Ot3KY2DbJr0-unsplash.webp",
+    "thumb": "/images/dec26-where-is-the-lamb/aldo-houtkamp-Ot3KY2DbJr0-unsplash-thumb.webp",
     "width": 1400,
-    "height": 875
+    "height": 1050
   },
-  "/images/soord-opt3-detail.jpg": {
-    "webp": "/images/soord-opt3-detail.webp",
-    "thumb": "/images/soord-opt3-detail-thumb.webp",
-    "width": 1280,
-    "height": 800
+  "/images/dec26-where-is-the-lamb/caravaggio-sacrifice-of-isaac.jpg": {
+    "webp": "/images/dec26-where-is-the-lamb/caravaggio-sacrifice-of-isaac.webp",
+    "thumb": "/images/dec26-where-is-the-lamb/caravaggio-sacrifice-of-isaac-thumb.webp",
+    "width": 1400,
+    "height": 1078
   },
-  "/images/strayed-sheep-hunt.jpeg": {
-    "webp": "/images/strayed-sheep-hunt.webp",
-    "thumb": "/images/strayed-sheep-hunt-thumb.webp",
-    "width": 521,
-    "height": 383
+  "/images/dec26-where-is-the-lamb/jordan-river-edited.jpg": {
+    "webp": "/images/dec26-where-is-the-lamb/jordan-river-edited.webp",
+    "thumb": "/images/dec26-where-is-the-lamb/jordan-river-edited-thumb.webp",
+    "width": 1400,
+    "height": 1050
   },
-  "/images/tonia-kraakman-K2CBTXNhzQg-unsplash.jpg": {
-    "webp": "/images/tonia-kraakman-K2CBTXNhzQg-unsplash.webp",
-    "thumb": "/images/tonia-kraakman-K2CBTXNhzQg-unsplash-thumb.webp",
+  "/images/dec26-where-is-the-lamb/tonia-kraakman-K2CBTXNhzQg-unsplash.jpg": {
+    "webp": "/images/dec26-where-is-the-lamb/tonia-kraakman-K2CBTXNhzQg-unsplash.webp",
+    "thumb": "/images/dec26-where-is-the-lamb/tonia-kraakman-K2CBTXNhzQg-unsplash-thumb.webp",
     "width": 1400,
     "height": 887
   },
-  "/images/wyxina-tresse-sZKfK42sd_o-unsplash.jpg": {
-    "webp": "/images/wyxina-tresse-sZKfK42sd_o-unsplash.webp",
-    "thumb": "/images/wyxina-tresse-sZKfK42sd_o-unsplash-thumb.webp",
+  "/images/dec26-where-is-the-lamb/wyxina-tresse-sZKfK42sd_o-unsplash.jpg": {
+    "webp": "/images/dec26-where-is-the-lamb/wyxina-tresse-sZKfK42sd_o-unsplash.webp",
+    "thumb": "/images/dec26-where-is-the-lamb/wyxina-tresse-sZKfK42sd_o-unsplash-thumb.webp",
     "width": 1400,
     "height": 933
+  },
+  "/images/jan26-accepted-in-the-beloved/andra-c-taylor-jr-P0Xsx9BN7gE-unsplash.jpg": {
+    "webp": "/images/jan26-accepted-in-the-beloved/andra-c-taylor-jr-P0Xsx9BN7gE-unsplash.webp",
+    "thumb": "/images/jan26-accepted-in-the-beloved/andra-c-taylor-jr-P0Xsx9BN7gE-unsplash-thumb.webp",
+    "width": 1400,
+    "height": 937
+  },
+  "/images/nov26-ayeka/soord-lost-sheep-landscape.jpg": {
+    "webp": "/images/nov26-ayeka/soord-lost-sheep-landscape.webp",
+    "thumb": "/images/nov26-ayeka/soord-lost-sheep-landscape-thumb.webp",
+    "width": 1400,
+    "height": 875
+  },
+  "/images/nov26-ayeka/soord-opt3-detail.jpg": {
+    "webp": "/images/nov26-ayeka/soord-opt3-detail.webp",
+    "thumb": "/images/nov26-ayeka/soord-opt3-detail-thumb.webp",
+    "width": 1280,
+    "height": 800
+  },
+  "/images/shared/hero-olive-grove.jpg": {
+    "webp": "/images/shared/hero-olive-grove.webp",
+    "thumb": "/images/shared/hero-olive-grove-thumb.webp",
+    "width": 1400,
+    "height": 781
+  },
+  "/images/shared/kingdom-parables-favicon.png": {
+    "webp": "/images/shared/kingdom-parables-favicon.webp",
+    "thumb": "/images/shared/kingdom-parables-favicon-thumb.webp",
+    "width": 128,
+    "height": 128
+  },
+  "/images/shared/photo-1517673132405-a56a62b18caf.jpg": {
+    "webp": "/images/shared/photo-1517673132405-a56a62b18caf.webp",
+    "thumb": "/images/shared/photo-1517673132405-a56a62b18caf-thumb.webp",
+    "width": 940,
+    "height": 623
+  },
+  "/images/shared/photo-1521106581851-da5b6457f674.jpg": {
+    "webp": "/images/shared/photo-1521106581851-da5b6457f674.webp",
+    "thumb": "/images/shared/photo-1521106581851-da5b6457f674-thumb.webp",
+    "width": 940,
+    "height": 624
   }
 }
