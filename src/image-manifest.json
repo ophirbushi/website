@@ -11,6 +11,18 @@
     "width": 1400,
     "height": 781
   },
+  "/images/IsaacsSacrificeRembrandt.png": {
+    "webp": "/images/IsaacsSacrificeRembrandt.webp",
+    "thumb": "/images/IsaacsSacrificeRembrandt-thumb.webp",
+    "width": 800,
+    "height": 500
+  },
+  "/images/alan-roberts-it8Mq2C6Zdk-unsplash.jpg": {
+    "webp": "/images/alan-roberts-it8Mq2C6Zdk-unsplash.webp",
+    "thumb": "/images/alan-roberts-it8Mq2C6Zdk-unsplash-thumb.webp",
+    "width": 1400,
+    "height": 931
+  },
   "/images/aldo-houtkamp-Ot3KY2DbJr0-unsplash.jpg": {
     "webp": "/images/aldo-houtkamp-Ot3KY2DbJr0-unsplash.webp",
     "thumb": "/images/aldo-houtkamp-Ot3KY2DbJr0-unsplash-thumb.webp",
@@ -47,6 +59,60 @@
     "width": 875,
     "height": 657
   },
+  "/images/el-greco-disrobing-of-christ-detail.jpg": {
+    "webp": "/images/el-greco-disrobing-of-christ-detail.webp",
+    "thumb": "/images/el-greco-disrobing-of-christ-detail-thumb.webp",
+    "width": 1400,
+    "height": 1716
+  },
+  "/images/el-greco-disrobing-of-christ.jpg": {
+    "webp": "/images/el-greco-disrobing-of-christ.webp",
+    "thumb": "/images/el-greco-disrobing-of-christ-thumb.webp",
+    "width": 1400,
+    "height": 2420
+  },
+  "/images/esau-goatskin-hands-ai.jpg": {
+    "webp": "/images/esau-goatskin-hands-ai.webp",
+    "thumb": "/images/esau-goatskin-hands-ai-thumb.webp",
+    "width": 1400,
+    "height": 781
+  },
+  "/images/esau-seamless-tunic-ai.jpg": {
+    "webp": "/images/esau-seamless-tunic-ai.webp",
+    "thumb": "/images/esau-seamless-tunic-ai-thumb.webp",
+    "width": 1400,
+    "height": 781
+  },
+  "/images/esau-tunic-crucified-shadow.jpg": {
+    "webp": "/images/esau-tunic-crucified-shadow.webp",
+    "thumb": "/images/esau-tunic-crucified-shadow-thumb.webp",
+    "width": 1400,
+    "height": 781
+  },
+  "/images/flinck-isaac-blessing-jacob-detail.jpg": {
+    "webp": "/images/flinck-isaac-blessing-jacob-detail.webp",
+    "thumb": "/images/flinck-isaac-blessing-jacob-detail-thumb.webp",
+    "width": 1400,
+    "height": 1213
+  },
+  "/images/flinck-isaac-blessing-jacob.jpg": {
+    "webp": "/images/flinck-isaac-blessing-jacob.webp",
+    "thumb": "/images/flinck-isaac-blessing-jacob-thumb.webp",
+    "width": 1400,
+    "height": 1155
+  },
+  "/images/hero-olive-grove.jpg": {
+    "webp": "/images/hero-olive-grove.webp",
+    "thumb": "/images/hero-olive-grove-thumb.webp",
+    "width": 1400,
+    "height": 781
+  },
+  "/images/hero-path.jpg": {
+    "webp": "/images/hero-path.webp",
+    "thumb": "/images/hero-path-thumb.webp",
+    "width": 1400,
+    "height": 781
+  },
   "/images/jaffar-aladdin.jpg": {
     "webp": "/images/jaffar-aladdin.webp",
     "thumb": "/images/jaffar-aladdin-thumb.webp",
@@ -59,6 +125,12 @@
     "width": 1400,
     "height": 788
   },
+  "/images/jordan-river-edited.jpg": {
+    "webp": "/images/jordan-river-edited.webp",
+    "thumb": "/images/jordan-river-edited-thumb.webp",
+    "width": 1400,
+    "height": 1050
+  },
   "/images/jordan-river.jpg": {
     "webp": "/images/jordan-river.webp",
     "thumb": "/images/jordan-river-thumb.webp",
@@ -70,6 +142,12 @@
     "thumb": "/images/kingdom-parables-favicon-thumb.webp",
     "width": 128,
     "height": 128
+  },
+  "/images/madox-brown-washing-feet.jpg": {
+    "webp": "/images/madox-brown-washing-feet.webp",
+    "thumb": "/images/madox-brown-washing-feet-thumb.webp",
+    "width": 1400,
+    "height": 1235
   },
   "/images/people-walking-in-fog.jpg": {
     "webp": "/images/people-walking-in-fog.webp",
@@ -142,6 +220,18 @@
     "thumb": "/images/photo-1552423310-ba74b8de5e6f-thumb.webp",
     "width": 940,
     "height": 627
+  },
+  "/images/ribera-isaac-jacob-crop.jpg": {
+    "webp": "/images/ribera-isaac-jacob-crop.webp",
+    "thumb": "/images/ribera-isaac-jacob-crop-thumb.webp",
+    "width": 1400,
+    "height": 875
+  },
+  "/images/ribera-isaac-jacob.jpg": {
+    "webp": "/images/ribera-isaac-jacob.webp",
+    "thumb": "/images/ribera-isaac-jacob-thumb.webp",
+    "width": 1400,
+    "height": 531
   },
   "/images/soord-lost-sheep-landscape.jpg": {
     "webp": "/images/soord-lost-sheep-landscape.webp",
