@@ -5,7 +5,7 @@
 תגיות: עשיו, יעקב, בכורה, ברכה, בראשית, ישוע, הצלב
 מזעורית: /images/dec26-esau-firstborn/esau-goatskin-hands-ai.jpg
 # טיוטה: מוצג רק ב-localhost. למחוק את השורה כשמוכן לפרסום
-טיוטה: true
+טיוטה: false
 ---
 
 <!--
